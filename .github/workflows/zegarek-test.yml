@@ -31,6 +31,7 @@ jobs:
       - run: npm ci
       - run: npx vite build && npx cap sync android
       - name: Budowanie
+        id: build
         working-directory: android
         run: |
           chmod +x gradlew
@@ -53,7 +54,7 @@ jobs:
           disable-animations: false
           script: bash android/wear/emulator-test.sh
       - name: Telefon
-        if: always()
+        if: always() && steps.build.outcome == 'success'
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -65,7 +66,7 @@ jobs:
       - name: Obrazki
         if: always()
         run: |
-          cp gradle.log shots/ || true
+          mkdir -p shots && cp gradle.log shots/ || true
           cd shots
           git init -q -b zegarek-podglad
           git add -A
