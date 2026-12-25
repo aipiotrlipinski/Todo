@@ -30,18 +30,21 @@ tap 390 870
 shot 4-cofniete
 tap 500 150
 shot 5-otwarta-aplikacja
+# Unticked in the app: the tile must follow by itself (PlanListener).
+tap 300 740
+shot 6-odznaczona-w-aplikacji
 adb shell input keyevent KEYCODE_HOME
 sleep 2
 show
-tap 605 870
-shot 6-dodaj
+shot 7-po-zmianie-w-aplikacji
+tap 500 870
+sleep 2
+shot 8-dodaj
+adb shell dumpsys activity activities | grep -E 'ResumedActivity' | tee -a shots/kafelek.txt
 adb shell input keyevent KEYCODE_HOME
 sleep 2
-show
-# A new list from the "phone" must show up on the tile by itself.
 seed seedGreen
 adb shell input keyevent KEYCODE_WAKEUP
-shot 7-zielen-sam
 show
 shot 8-zielen
 # The shrunk release build over it, the list stays.

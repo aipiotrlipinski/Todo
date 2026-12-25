@@ -165,7 +165,8 @@ class TileLayout(private val packageName: String, private val screen: DevicePara
     private fun buttons(look: Look, undo: String?): El.LayoutElement {
         val size = if (undo == null) button else button - 4f
         val add = Mod.Modifiers.Builder().setBackground(round(look.accent, size / 2)).setClickable(tap("add", open(OPEN_ADD))).setSemantics(says("Podyktuj zadanie"))
-        val r = El.Row.Builder().setVerticalAlignment(El.VERTICAL_ALIGN_CENTER)
+        // Two smaller ones sit a little higher: there is less room near the round edge, and the rows above must not move.
+        val r = El.Row.Builder().setHeight(d(button)).setVerticalAlignment(El.VERTICAL_ALIGN_TOP)
         if (undo != null) {
             val back = Mod.Modifiers.Builder().setBackground(round(look.track, size / 2))
                 .setClickable(tap(undo, ActionBuilders.LoadAction.Builder().build())).setSemantics(says("Cofnij odhaczenie"))
@@ -243,7 +244,7 @@ private fun headPicture(context: Context, screen: DeviceParameters, green: Boole
     val height = (HEAD * density.density).toInt()
     val bitmap = ImageBitmap(width, height)
     CanvasDrawScope().draw(density, LayoutDirection.Ltr, Canvas(bitmap), Size(width.toFloat(), height.toFloat())) {
-        if (green) landscape(sky, sunX = if (sky == Sky.EVENING) 0.29f else 0.71f, sunY = 27.dp, sun = 8.dp, fade = 0.7f)
+        if (green) landscape(sky, sunX = if (sky == Sky.EVENING) 0.29f else 0.71f, sunY = 25.dp, sun = 7.dp, fade = 0.7f)
         else drawRect(Brush.verticalGradient(0f to look.head, 0.5f to look.head, 1f to Color.Black))
         val pen = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             typeface = context.resources.getFont(if (green) R.font.dm_serif else R.font.jakarta_bold)
