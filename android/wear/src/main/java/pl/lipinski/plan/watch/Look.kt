@@ -3,16 +3,20 @@ package pl.lipinski.plan.watch
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import androidx.wear.compose.material3.ColorScheme
 import androidx.wear.compose.material3.MaterialTheme
-import androidx.wear.compose.material3.Typography
+import androidx.wear.compose.material3.Text as WearText
 
 val Jakarta = FontFamily(Font(R.font.jakarta_medium, FontWeight.Medium), Font(R.font.jakarta_bold, FontWeight.Bold))
 val Serif = FontFamily(Font(R.font.dm_serif))
@@ -97,8 +101,27 @@ fun PlanTheme(green: Boolean, content: @Composable () -> Unit) {
                 onBackground = look.text,
                 onSurface = look.text,
             ),
-            typography = Typography(defaultFontFamily = Jakarta),
             content = content,
         )
     }
 }
+
+/** Text in the app's own font (the wear typography keeps the system one). */
+@Composable
+fun Text(
+    text: String,
+    color: Color,
+    size: TextUnit,
+    modifier: Modifier = Modifier,
+    bold: Boolean = false,
+    family: FontFamily = Jakarta,
+    line: TextUnit = size * 1.25f,
+    align: TextAlign? = null,
+    maxLines: Int = Int.MAX_VALUE,
+    strike: Boolean = false,
+) = WearText(
+    text, modifier, color = color, fontSize = size, fontFamily = family, lineHeight = line, letterSpacing = 0.sp,
+    fontWeight = if (family == Serif) FontWeight.Normal else if (bold) FontWeight.Bold else FontWeight.Medium,
+    textAlign = align, maxLines = maxLines, overflow = TextOverflow.Ellipsis,
+    textDecoration = if (strike) TextDecoration.LineThrough else null,
+)

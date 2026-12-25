@@ -3,6 +3,7 @@ package pl.lipinski.plan.watch
 import android.content.Context
 import android.graphics.Bitmap
 import android.util.Log
+import androidx.activity.compose.setContent
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasContentDescription
@@ -84,6 +85,17 @@ class ScreensTest {
 
     @Test fun navy() = walk("granat")
     @Test fun green() = walk("zielen")
+
+    @Test fun timesOfDay() {
+        for ((name, hour) in listOf("rano" to 7, "dzien" to 12, "wieczor" to 18)) {
+            val now = d.atTime(hour, 0)
+            ActivityScenario.launch(MainActivity::class.java).use { a ->
+                a.onActivity { it.setContent { PlanTheme(true) { PlanApp(PlanState(true, Snapshot.parse(sample("zielen", 1)), emptyMap(), now), { _, _ -> }, {}, {}, {}) } } }
+                Thread.sleep(1200)
+                shot("pora-$name")
+            }
+        }
+    }
 
     @Test fun tickingWorks() {
         seed("granat", System.currentTimeMillis())

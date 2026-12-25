@@ -34,19 +34,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.wear.compose.foundation.lazy.TransformingLazyColumn
+import androidx.wear.compose.foundation.lazy.TransformingLazyColumnItemScope
 import androidx.wear.compose.foundation.lazy.TransformingLazyColumnScope
 import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
 import androidx.wear.compose.foundation.pager.HorizontalPager
@@ -56,7 +55,8 @@ import androidx.wear.compose.material3.AppScaffold
 import androidx.wear.compose.material3.HorizontalPageIndicator
 import androidx.wear.compose.material3.HorizontalPagerScaffold
 import androidx.wear.compose.material3.ScreenScaffold
-import androidx.wear.compose.material3.Text
+import androidx.wear.compose.material3.lazy.rememberTransformationSpec
+import androidx.wear.compose.material3.lazy.transformedHeight
 import androidx.wear.input.RemoteInputIntentHelper
 import java.time.Instant
 import java.time.LocalDate
@@ -109,10 +109,17 @@ private fun NoList() {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text("Otwórz Plan na telefonie", color = look.text, fontWeight = FontWeight.Bold, fontSize = 17.sp, textAlign = TextAlign.Center)
+        Text("Otwórz Plan na telefonie", look.text, 17.sp, bold = true, align = TextAlign.Center)
         Spacer(Modifier.size(6.dp))
-        Text("Lista pojawi się tu sama.", color = look.muted, fontSize = 14.sp, textAlign = TextAlign.Center)
+        Text("Lista pojawi się tu sama.", look.muted, 14.sp, align = TextAlign.Center)
     }
+}
+
+/** Rows get smaller near the top and bottom, so the round edge does not cut them. */
+@Composable
+private fun TransformingLazyColumnItemScope.Fit(content: @Composable () -> Unit) {
+    val spec = rememberTransformationSpec()
+    Box(Modifier.fillMaxWidth().transformedHeight(this, spec).graphicsLayer { with(spec) { applyContainerTransformation(scrollProgress) } }) { content() }
 }
 
 /** A scrolling page; the rotating bezel scrolls it. */
@@ -138,8 +145,8 @@ private fun Routines(day: DayView, hour: Int, onMark: (RoutineRow, Mark) -> Unit
     }
     if (day.routinesTotal == 0) item(key = "empty") { Note("Na dziś nie ma rutyn. Dodasz je w Planie na telefonie.") }
     for ((part, rows) in day.routines) {
-        item(key = "part-$part") { Label(part.label, LocalLook.current.part(part).first) }
-        items(rows.size, key = { rows[it].routine.id }) { i -> RoutineItem(rows[i], part, onMark) }
+        item(key = "part-$part") { Fit { Label(part.label, LocalLook.current.part(part).first) } }
+        items(rows.size, key = { rows[it].routine.id }) { i -> Fit { RoutineItem(rows[i], part, onMark) } }
     }
 }
 
@@ -150,19 +157,19 @@ private fun Today(day: DayView, hour: Int, at: Long, onToggle: (TaskRow) -> Unit
         Header("Dziś", sub, day.tasksDone, day.tasksTotal, hour)
     }
     if (day.overdue.isNotEmpty()) {
-        item(key = "l-overdue") { Label("Zaległe", LocalLook.current.danger) }
-        items(day.overdue.size, key = { day.overdue[it].task.id }) { i -> TaskItem(day.overdue[i], day.date, onToggle) }
+        item(key = "l-overdue") { Fit { Label("Zaległe", LocalLook.current.danger) } }
+        items(day.overdue.size, key = { day.overdue[it].task.id }) { i -> Fit { TaskItem(day.overdue[i], day.date, onToggle) } }
     }
     if (day.today.isNotEmpty()) {
-        if (day.overdue.isNotEmpty()) item(key = "l-today") { Label("Na dziś", LocalLook.current.accent) }
-        items(day.today.size, key = { day.today[it].task.id }) { i -> TaskItem(day.today[i], day.date, onToggle) }
+        if (day.overdue.isNotEmpty()) item(key = "l-today") { Fit { Label("Na dziś", LocalLook.current.accent) } }
+        items(day.today.size, key = { day.today[it].task.id }) { i -> Fit { TaskItem(day.today[i], day.date, onToggle) } }
     }
     if (day.overdue.isEmpty() && day.today.isEmpty()) {
         item(key = "empty") { Note(if (day.done.isEmpty()) "Na dziś nie ma zadań." else "Wszystko na dziś zrobione.") }
     }
     if (day.done.isNotEmpty()) {
-        item(key = "l-done") { Label("Zrobione", LocalLook.current.muted) }
-        items(day.done.size, key = { day.done[it].task.id }) { i -> TaskItem(day.done[i], day.date, onToggle) }
+        item(key = "l-done") { Fit { Label("Zrobione", LocalLook.current.muted) } }
+        items(day.done.size, key = { day.done[it].task.id }) { i -> Fit { TaskItem(day.done[i], day.date, onToggle) } }
     }
     item(key = "foot") {
         val t = Instant.ofEpochMilli(at).atZone(ZoneId.systemDefault())
@@ -173,18 +180,12 @@ private fun Today(day: DayView, hour: Int, at: Long, onToggle: (TaskRow) -> Unit
 
 @Composable
 private fun Label(text: String, color: Color) {
-    Text(
-        text, color = color, fontSize = 13.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
-        modifier = Modifier.fillMaxWidth().padding(top = 5.dp),
-    )
+    Text(text, color, 13.sp, Modifier.fillMaxWidth().padding(top = 4.dp), bold = true, align = TextAlign.Center)
 }
 
 @Composable
 private fun Note(text: String, small: Boolean = false) {
-    Text(
-        text, color = LocalLook.current.muted, fontSize = if (small) 12.sp else 15.sp, lineHeight = if (small) 16.sp else 20.sp,
-        textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 26.dp, vertical = 8.dp),
-    )
+    Text(text, LocalLook.current.muted, if (small) 12.sp else 15.sp, Modifier.fillMaxWidth().padding(horizontal = 26.dp, vertical = 8.dp), align = TextAlign.Center)
 }
 
 @Composable
@@ -222,10 +223,7 @@ private fun RoutineItem(row: RoutineRow, part: Part, onMark: (RoutineRow, Mark) 
         ) {
             Ring(row.mark == Mark.DONE, strong)
             Spacer(Modifier.width(10.dp))
-            Text(
-                name, color = if (row.mark == null) look.text else look.muted, fontSize = 15.sp, lineHeight = 18.sp,
-                maxLines = 3, overflow = TextOverflow.Ellipsis,
-            )
+            Text(name, if (row.mark == null) look.text else look.muted, 15.sp, line = 18.sp, maxLines = 3)
         }
         val missed = row.mark == Mark.MISSED
         Box(
@@ -263,19 +261,16 @@ private fun TaskItem(row: TaskRow, today: LocalDate, onToggle: (TaskRow) -> Unit
         Ring(row.done, color)
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
-            Text(
-                t.title, color = if (row.done) look.muted else look.text, fontSize = 15.sp, lineHeight = 18.sp, maxLines = 3,
-                overflow = TextOverflow.Ellipsis, textDecoration = if (row.done) TextDecoration.LineThrough else null,
-            )
+            Text(t.title, if (row.done) look.muted else look.text, 15.sp, line = 18.sp, maxLines = 3, strike = row.done)
             val late = t.due != null && t.due < today && !row.done
             val time = t.time?.takeIf { !row.done }
             val prio = t.priority in 1..3 && !row.done
             if (late || time != null || prio || t.project != null) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                     if (prio) Icon(R.drawable.ic_flag, look.priority(t.priority), 12.dp)
-                    if (late) Text(short(t.due!!), color = look.danger, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                    else if (time != null) Text(time, color = look.accent, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                    if (t.project != null) Text(t.project, color = color, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (late) Text(short(t.due!!), look.danger, 13.sp, bold = true, maxLines = 1)
+                    else if (time != null) Text(time, look.accent, 13.sp, bold = true, maxLines = 1)
+                    if (t.project != null) Text(t.project, color, 13.sp, maxLines = 1)
                 }
             }
         }
@@ -330,13 +325,13 @@ private fun Add(day: DayView, hour: Int, onAdd: (String) -> Unit, onDiscard: (Ac
                 Box(
                     Modifier.padding(top = 4.dp).heightIn(min = 44.dp).clip(CircleShape).clickable(role = Role.Button, onClick = type).padding(horizontal = 20.dp),
                     contentAlignment = Alignment.Center,
-                ) { Text("Napisz", color = look.accent, fontSize = 15.sp, fontWeight = FontWeight.Bold) }
+                ) { Text("Napisz", look.accent, 15.sp, bold = true) }
             }
         }
         if (day.added.isEmpty()) item(key = "hint") { Note("Bez daty trafi do Skrzynki.", small = true) }
         else {
-            item(key = "l-added") { Label("Czeka na telefon", look.muted) }
-            items(day.added.size, key = { day.added[it].id }) { i -> AddedItem(day.added[i], onDiscard) }
+            item(key = "l-added") { Fit { Label("Czeka na telefon", look.muted) } }
+            items(day.added.size, key = { day.added[it].id }) { i -> Fit { AddedItem(day.added[i], onDiscard) } }
         }
     }
 }
@@ -348,10 +343,7 @@ private fun AddedItem(a: Action.Add, onDiscard: (Action.Add) -> Unit) {
         Modifier.fillMaxWidth().padding(horizontal = SIDE).heightIn(min = 52.dp).clip(RoundedCornerShape(26.dp)).background(look.card),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            a.text, color = look.text, fontSize = 15.sp, lineHeight = 18.sp, maxLines = 3, overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f).padding(start = 18.dp, top = 7.dp, bottom = 7.dp),
-        )
+        Text(a.text, look.text, 15.sp, Modifier.weight(1f).padding(start = 18.dp, top = 7.dp, bottom = 7.dp), line = 18.sp, maxLines = 3)
         Box(
             Modifier.size(46.dp).clip(CircleShape).clickable(role = Role.Button) { onDiscard(a) }.semantics { contentDescription = "Usuń: ${a.text}" },
             contentAlignment = Alignment.Center,

@@ -2,6 +2,13 @@
 # Used by .github/workflows/zegarek-test.yml: installs the watch app on the emulator, taps through it, saves pictures to shots/.
 set -x
 mkdir -p shots
+# The watch shows "Starting…" over everything for a while after boot.
+for i in $(seq 40); do
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | grep -q 'Starting' || break
+  sleep 3
+done
+sleep 5
+adb shell getprop ro.build.version.sdk
 adb install -r android/wear/build/outputs/apk/debug/wear-debug.apk
 adb install -r -t android/wear/build/outputs/apk/androidTest/debug/wear-debug-androidTest.apk
 adb logcat -c

@@ -35,6 +35,12 @@ public class PlanWatchPlugin extends Plugin implements DataClient.OnDataChangedL
         data.addListener(this, ACTIONS, DataClient.FILTER_PREFIX).addOnFailureListener(e -> {});
     }
 
+    /** Coming back to the app: take over whatever was ticked on the watch meanwhile. */
+    @Override
+    protected void handleOnResume() {
+        notifyListeners("actions", new JSObject());
+    }
+
     @Override
     protected void handleOnDestroy() {
         if (data != null) data.removeListener(this).addOnFailureListener(e -> {});
