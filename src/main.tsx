@@ -6,8 +6,10 @@ import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { initNative } from './native';
 import { DataProvider } from './store';
+import { initWatch } from './watchSync';
 
 initNative();
+initWatch();
 
 // Ask the browser not to evict our local data when disk space runs low.
 navigator.storage?.persist?.().catch(() => {});

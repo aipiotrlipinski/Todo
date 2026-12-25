@@ -1,0 +1,65 @@
+// Plan for Wear OS (Galaxy Watch). Same applicationId and signing key as the phone app —
+// the Data Layer only links apps that share both.
+apply plugin: 'com.android.application'
+apply plugin: 'org.jetbrains.kotlin.android'
+apply plugin: 'org.jetbrains.kotlin.plugin.compose'
+
+android {
+    namespace 'pl.lipinski.plan.watch'
+    compileSdk rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId 'pl.lipinski.plan'
+        minSdk 30
+        targetSdk rootProject.ext.targetSdkVersion
+        versionCode = Integer.parseInt(System.getenv('APP_VERSION_CODE') ?: '1')
+        versionName = '1.' + (System.getenv('APP_VERSION_CODE') ?: '0')
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+    }
+    signingConfigs {
+        plan {
+            storeFile file('../app/plan.keystore')
+            storePassword 'planapk1'
+            keyAlias 'plan'
+            keyPassword 'planapk1'
+        }
+    }
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.plan
+        }
+        release {
+            signingConfig signingConfigs.plan
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+    buildFeatures {
+        compose true
+    }
+}
+
+dependencies {
+    def wearCompose = '1.5.0'
+    implementation "androidx.wear.compose:compose-material3:$wearCompose"
+    implementation "androidx.wear.compose:compose-foundation:$wearCompose"
+    implementation 'androidx.activity:activity-compose:1.10.1'
+    implementation 'androidx.wear:wear-input:1.1.0'
+    implementation "com.google.android.gms:play-services-wearable:$playServicesWearableVersion"
+
+    testImplementation "junit:junit:$junitVersion"
+    testImplementation 'org.json:json:20240303'
+
+    androidTestImplementation platform('androidx.compose:compose-bom:2025.08.00')
+    androidTestImplementation 'androidx.compose.ui:ui-test-junit4'
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    debugImplementation platform('androidx.compose:compose-bom:2025.08.00')
+    debugImplementation 'androidx.compose.ui:ui-test-manifest'
+}

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { exportAll, importAll, setSetting } from '../actions';
 import { daysBetween, formatLong, WEEKDAYS, WEEKDAYS_SHORT } from '../dates';
 import { newId } from '../db';
@@ -6,6 +6,7 @@ import type { FixedBlock } from '../planner';
 import { AI_MODELS } from '../ai';
 import { useData, useUI, type PlanWindow } from '../store';
 import { STYLES, type Theme } from '../theme';
+import { hasWatchSupport, sendToWatch, watchStatus, type WatchStatus } from '../watchSync';
 import { Header } from './Header';
 import { TodoistImport } from './TodoistImport';
 
@@ -120,6 +121,8 @@ export function Settings({ theme }: { theme: Theme }) {
           </div>
         </div>
 
+        {hasWatchSupport() && <WatchSettings />}
+
         <AiSettings />
 
         <TodoistImport />
@@ -226,6 +229,52 @@ function AiSettings() {
       <div className="button-row">
         <button type="button" className="link-btn" onClick={() => setShow((v) => !v)}>{show ? 'Ukryj klucz' : 'Pokaż klucz'}</button>
         {settings.aiKey && <button type="button" className="link-btn warn" onClick={() => { setKey(''); setSetting('aiKey', ''); }}>Usuń klucz</button>}
+      </div>
+    </div>
+  );
+}
+
+/** Android app only: is the watch paired and does it have Plan. */
+function WatchSettings() {
+  const { toast } = useUI();
+  const [status, setStatus] = useState<WatchStatus | null>(null);
+  const [failed, setFailed] = useState(false);
+  const check = useCallback(async () => {
+    try {
+      setStatus(await watchStatus());
+      setFailed(false);
+    } catch {
+      setFailed(true);
+    }
+  }, []);
+  useEffect(() => {
+    check();
+  }, [check]);
+
+  const send = async () => {
+    try {
+      await sendToWatch(true);
+      toast('Wysłano listę na zegarek');
+    } catch {
+      toast('Nie udało się wysłać na zegarek');
+    }
+    check();
+  };
+
+  let line = 'Sprawdzam połączenie…';
+  if (failed || (status && !status.connected)) line = 'Nie widzę połączonego zegarka. Sprawdź Bluetooth i aplikację Galaxy Wearable.';
+  else if (status && !status.installed) line = `${status.name || 'Zegarek'} jest połączony, ale nie ma na nim jeszcze aplikacji Plan.`;
+  else if (status) line = `${status.name || 'Zegarek'}: połączony, Plan zainstalowany.`;
+
+  return (
+    <div className="settings-group">
+      <h2 className="panel-title">Zegarek</h2>
+      <p className="small" role="status">{line}</p>
+      <p className="muted small">
+        Zmiany z telefonu trafiają na zegarek od razu. To, co odhaczysz lub dodasz na zegarku, Plan przejmie po otwarciu na telefonie.
+      </p>
+      <div className="button-row">
+        <button type="button" className="secondary-btn" onClick={send}>Wyślij teraz</button>
       </div>
     </div>
   );

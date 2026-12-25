@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Lets the phone app see that Plan is installed on the watch (PlanWatchPlugin.status). -->
+    <string-array name="android_wear_capabilities" translatable="false">
+        <item>plan_watch_app</item>
+    </string-array>
+</resources>

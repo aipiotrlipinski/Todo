@@ -65,6 +65,8 @@ export async function ensureLabels(refs: NamedRef[]): Promise<string[]> {
 }
 
 export interface TaskDefaults {
+  /** id given by the watch, so the same task is never added twice */
+  id?: string;
   projectId?: string | null;
   stageId?: string | null;
   due?: string | null;
@@ -84,7 +86,7 @@ export async function createTaskFromParsed(p: Parsed, defaults: TaskDefaults = {
     }
     const labels = await ensureLabels(p.labels);
     const t: Task = {
-      id: newId(),
+      id: defaults.id ?? newId(),
       title: p.title,
       notes: '',
       projectId,

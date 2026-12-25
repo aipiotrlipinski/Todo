@@ -1,0 +1,72 @@
+# Runs the watch app on a Wear OS emulator and saves pictures of its screens on the branch "zegarek-podglad".
+name: Zegarek – test na emulatorze
+
+on:
+  push:
+    branches: [zegarek]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: zegarek-test
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: npm ci
+      - run: npx vite build && npx cap sync android
+      - name: Budowanie
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          set -o pipefail
+          ./gradlew :wear:testDebugUnitTest :wear:assembleDebug :wear:assembleDebugAndroidTest assembleRelease --no-daemon 2>&1 | tee ../gradle.log
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - run: mkdir -p shots && $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --list 2>/dev/null | grep -i wear | tee shots/obrazy.txt
+      - name: Zegarek
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: android-wear
+          arch: x86_64
+          profile: wearos_large_round
+          disable-animations: false
+          script: bash android/wear/emulator-test.sh
+      - name: Telefon
+        if: always()
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          avd-name: telefon
+          script: bash android/wear/phone-test.sh
+      - name: Obrazki
+        if: always()
+        run: |
+          cp gradle.log shots/ || true
+          cd shots
+          git init -q -b zegarek-podglad
+          git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q -m "Podgląd zegarka"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" zegarek-podglad
