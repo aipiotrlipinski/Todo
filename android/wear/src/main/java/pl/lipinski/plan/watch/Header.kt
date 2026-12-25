@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -20,6 +19,7 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -27,6 +27,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -63,24 +64,28 @@ private val SCENES = mapOf(
     Sky.NIGHT to Scene(Color(0xFF23224A), Color(0xFFF3E6C4), 0.77f, Color(0xFF46407A), Color(0xFF234D55)),
 )
 
+private val HILLS by lazy {
+    listOf(
+        "M0 84C60 52 118 50 178 78S310 104 390 58V130H0z",
+        "M0 104C80 78 150 108 226 96S340 76 390 92V130H0z",
+        "M0 116C90 96 190 122 260 114S350 104 390 110V131H0z",
+    ).map { PathParser().parsePathString(it).toPath() }
+}
+
 @Composable
-private fun Landscape(sky: Sky, modifier: Modifier) {
+private fun Landscape(sky: Sky, modifier: Modifier) = Canvas(modifier.clipToBounds()) {
+    landscape(sky, sunX = SCENES.getValue(sky).sunX, sunY = 33.dp, sun = 10.dp, fade = 0.82f)
+}
+
+/** Also drawn into the picture at the top of the tile (TileLayout.kt). */
+fun DrawScope.landscape(sky: Sky, sunX: Float, sunY: Dp, sun: Dp, fade: Float) {
     val s = SCENES.getValue(sky)
-    val hills = remember {
-        listOf(
-            "M0 84C60 52 118 50 178 78S310 104 390 58V130H0z",
-            "M0 104C80 78 150 108 226 96S340 76 390 92V130H0z",
-            "M0 116C90 96 190 122 260 114S350 104 390 110V131H0z",
-        ).map { PathParser().parsePathString(it).toPath() }
+    drawRect(s.sky)
+    drawCircle(s.sun, radius = sun.toPx(), center = Offset(size.width * sunX, sunY.toPx()))
+    scale(size.width / 390f, size.height / 130f, pivot = Offset.Zero) {
+        drawPath(HILLS[0], s.far)
+        drawPath(HILLS[1], s.middle)
+        drawPath(HILLS[2], Color(0xFF12382F))
     }
-    Canvas(modifier.clipToBounds()) {
-        drawRect(s.sky)
-        drawCircle(s.sun, radius = 10.dp.toPx(), center = Offset(size.width * s.sunX, 33.dp.toPx()))
-        scale(size.width / 390f, size.height / 130f, pivot = Offset.Zero) {
-            drawPath(hills[0], s.far)
-            drawPath(hills[1], s.middle)
-            drawPath(hills[2], Color(0xFF12382F))
-        }
-        drawRect(Brush.verticalGradient(0.82f to Color.Transparent, 1f to Color.Black))
-    }
+    drawRect(Brush.verticalGradient(fade to Color.Transparent, 1f to Color.Black))
 }

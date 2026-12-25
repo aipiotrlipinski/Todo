@@ -40,6 +40,12 @@ przenoszenie przez Ustawienia → kopia JSON.
   Telefon pisze `/plan/snapshot` (14 dni naprzód, więc zegarek zna kolejny dzień bez otwierania telefonu). Zegarek pisze `/plan/actions/…`;
   telefon stosuje je po otwarciu aplikacji, wysyła nową listę i dopiero wtedy je kasuje. Zmiana formatu = `src/watch.ts` i `wear/.../Model.kt` razem.
 - Styl kolorów zegarka = styl wybrany w telefonie. Ustawienia → Zegarek pokazują, czy zegarek jest połączony i ma aplikację.
+- Kafelek „Plan – dziś” (biblioteki `wear.tiles` 1.5 + `protolayout` 1.3, rysuje go system zegarka, więc bez Compose i czcionek aplikacji):
+  pierścień = postęp dnia (rutyny + zadania), pod spodem najbliższa rutyna i najbliższe zadanie (gdy jednych brak — dwa z drugich), dotknięcie wiersza odhacza,
+  „cofnij” widoczne 2 min po odhaczeniu, mikrofon otwiera „Dodaj” i od razu słucha, dotknięcie nagłówka otwiera aplikację.
+  `Tile.kt` = co pokazać i co znaczy dotknięcie (testy w `TileFaceTest.kt`), `TileLayout.kt` = wygląd i obrazek nagłówka, `PlanTileService.kt` = usługa, odczyt/zapis Data Layer, `PlanListener` odświeża kafelek po zmianach.
+  Kolejność zadań: z godziną w ciągu najbliższej godziny → reszta na dziś → zaległe (ich liczba w nagłówku). Zmiany w ciągu doby (północ, pory dnia, godziny zadań) są w osi czasu kafelka, bez budzenia zegarka.
+  Obrazek w wyborze kafelków: `res/drawable-nodpi/tile_preview.png` (zrzut z testu). Wear OS 7 zastępuje kafelki „Wear Widgets” (Glance), ale kafelki nadal działają.
 - Test: push na gałąź `zegarek` uruchamia `zegarek-test.yml` (emulator Wear OS 6 + telefon); zdjęcia ekranów trafiają na gałąź `zegarek-podglad`.
 - Instalacja na zegarku: Wear Installer 2 na telefonie (Custom APK) + Debugowanie bezprzewodowe w opcjach programisty zegarka.
 
@@ -88,8 +94,9 @@ przenoszenie przez Ustawienia → kopia JSON.
 - `src/todoist.ts` – import z Todoist: API v1 (token, na telefonie przez CapacitorHttp) albo pliki CSV; projekty, sekcje→etapy, podzadania, etykiety, daty, powtarzanie; bez duplikatów (testy w `todoist.test.ts`)
 - `src/native.ts` + `android/.../PlanBarsPlugin.java` – w APK: wysokość paska stanu/nawigacji (`--safe-top`, `--safe-bottom` w CSS) i kolor ikon paska zgodny z motywem
 
-## Stan (2026-12-25, wersja 6: zegarek)
-Zrobione 2026-12-25 (wieczorem): aplikacja na zegarek z synchronizacją z telefonem. Sprawdzona na emulatorach; połączenie prawdziwego telefonu z prawdziwym zegarkiem jeszcze niepotwierdzone przez Piotra. Pomysły na dalej: kafelek i widżet na tarczę.
+## Stan (2026-12-26, wersja 6: zegarek)
+Zrobione 2026-12-26: kafelek na zegarek (odhaczanie, cofanie, dyktowanie). Sprawdzony na emulatorze w rozmiarze Galaxy Watch 8 Classic, na prawdziwym zegarku jeszcze nie.
+Zrobione 2026-12-25 (wieczorem): aplikacja na zegarek z synchronizacją z telefonem. Sprawdzona na emulatorach; połączenie prawdziwego telefonu z prawdziwym zegarkiem jeszcze niepotwierdzone przez Piotra. Pomysł na dalej: widżet na tarczę.
 Zrobione 2026-12-25: dwa style kolorów z przełącznikiem, kolorowy nagłówek na każdym ekranie, rutyny w kartach wg pory dnia, postęp dnia na Dziś, „Nadchodzące” na dolnym pasku = „Wkrótce”.
 Odłożone: uproszczenie układu do Dziś / Jutro / Później (makiety na tej samej planszy, strona „Prostszy układ”) — Piotr: obecny układ jest w porządku. Ikona aplikacji na Androidzie nadal fioletowa.
 Zrobione 2026-11-03 (później): Rutyny (nowy widok, dolny pasek + menu, kopia JSON obejmuje rutyny) i przebudowane Cele (lista po terminie, ekran celu z zadaniami projektów).
@@ -125,3 +132,4 @@ przy otwartym oknie zadania kliknięcie podzadania otwiera je bez zapisu zmian r
 - [x] Cele z terminem w dolnym pasku; kliknięcie celu → wszystkie projekty i zadania celu
 - [x] Więcej kolorów, elegancko: style „Granat i koniak” i „Butelkowa zieleń” z przełączaniem
 - [x] Aplikacja na zegarek Galaxy Watch 8 Classic (rutyny, dziś, dodawanie głosem)
+- [x] Kafelek na zegarek (postęp dnia, najbliższa rutyna i zadanie, dyktowanie)
