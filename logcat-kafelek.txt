@@ -1,0 +1,70 @@
+12-25 23:16:08.355   875   995 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{com.google.android.contacts/com.google.android.wearable.contacts.tiles.FavoriteContactsTileService}
+12-25 23:16:08.356   875   995 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{pl.lipinski.plan/pl.lipinski.plan.watch.PlanTileService}
+12-25 23:16:08.369   875   995 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{pl.lipinski.plan/pl.lipinski.plan.watch.PlanTileService}
+12-25 23:16:08.378   875   995 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{pl.lipinski.plan/pl.lipinski.plan.watch.PlanTileService}
+12-25 23:16:08.383   875   995 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{pl.lipinski.plan/pl.lipinski.plan.watch.PlanTileService}
+12-25 23:16:08.387   875   995 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{pl.lipinski.plan/pl.lipinski.plan.watch.PlanTileService}
+12-25 23:16:08.387   848   859 I SysUI   : [CommonTilesDataController]Visible tile added with id: 1
+12-25 23:16:08.389   848   848 I SysUI   : [TileUiLoader]Loading all tiles at once. firstLoad? true
+12-25 23:16:08.405   575  1454 D ActivityManager: sync unfroze 2149 com.google.android.wearable.protolayout.renderer for 6
+12-25 23:16:08.416   575   606 I ActivityManager: Start proc 3542:pl.lipinski.plan/u0a82 for service {pl.lipinski.plan/pl.lipinski.plan.watch.PlanTileService}
+12-25 23:16:08.421   575  1454 W ProcessStats: Tracking association SourceState{f6089d6 com.google.android.wearable.sysui/10027 BTop #4810} whose proc state 2 is better than process ProcessState{8109182 com.google.android.wearable.protolayout.renderer/10047 pkg=com.google.android.wearable.protolayout.renderer} proc state 15 (54 skipped)
+12-25 23:16:08.423   848   848 W ProtoTilesTileRenderer: inflateLayout called but no valid timelineEntry has been set ComponentInfo{pl.lipinski.plan/pl.lipinski.plan.watch.PlanTileService}
+12-25 23:16:08.443   875   995 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{pl.lipinski.plan/pl.lipinski.plan.watch.PlanTileService}
+12-25 23:16:13.499   848   848 E ProtoTilesTileRenderer: Detach called with container android.widget.FrameLayout{996ee5b V.E...... ......ID 0,0-438,438}, but no attached tile found ComponentInfo{com.google.android.deskclock/com.google.android.wearable.deskclock.timer.tile.prototile.TimerProtoTileProviderService}
+12-25 23:16:24.101   575   668 D ActivityManager: freezing 2149 com.google.android.wearable.protolayout.renderer
+12-25 23:16:47.212  3804  3804 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 23:16:47.217  3804  3804 I AndroidRuntime: Using default boot image
+12-25 23:16:47.217  3804  3804 I AndroidRuntime: Leaving lock profiling enabled
+12-25 23:16:47.323  3804  3804 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-25 23:16:47.876  3815  3830 I TestRunner: started: seedGreen(pl.lipinski.plan.watch.TileSeed)
+12-25 23:16:49.481  3815  3830 I TestRunner: finished: seedGreen(pl.lipinski.plan.watch.TileSeed)
+12-25 23:16:49.491  3804  3804 I AndroidRuntime: VM exiting with result code 0.
+12-25 23:16:51.793   848  3490 E ProtoTilesConnection: Error when sending tile enter event ComponentInfo{pl.lipinski.plan/pl.lipinski.plan.watch.PlanTileService}
+12-25 23:16:51.793   848  3490 E ProtoTilesConnection: java.util.concurrent.ExecutionException: android.os.DeadObjectException
+12-25 23:16:51.793   848  3490 E ProtoTilesConnection: 	at bod.r(AW100017874:21)
+12-25 23:16:51.793   848  3490 E ProtoTilesConnection: 	at bod.get(AW100017874:3)
+12-25 23:16:51.793   848  3490 E ProtoTilesConnection: 	at ahv.run(AW100017874:1274)
+12-25 23:16:51.793   848  3490 E ProtoTilesConnection: 	at aqf.run(AW100017874:3)
+12-25 23:16:51.793   848  3490 E ProtoTilesConnection: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
+12-25 23:16:51.793   848  3490 E ProtoTilesConnection: 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+12-25 23:16:51.793   848  3490 E ProtoTilesConnection: 	at esb.run(PG:141)
+12-25 23:16:51.793   848  3490 E ProtoTilesConnection: 	at esd.run(PG:118)
+12-25 23:16:51.793   848  3490 E ProtoTilesConnection: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+12-25 23:16:51.793   848  3490 E ProtoTilesConnection: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+12-25 23:16:51.793   848  3490 E ProtoTilesConnection: 	at ers.run(PG:42)
+12-25 23:16:51.793   848  3490 E ProtoTilesConnection: 	at java.lang.Thread.run(Thread.java:1119)
+12-25 23:16:51.793   848  3490 E ProtoTilesConnection: Caused by: android.os.DeadObjectException
+12-25 23:16:51.793   848  3490 E ProtoTilesConnection: 	at android.os.BinderProxy.transactNative(Native Method)
+12-25 23:16:51.793   848  3490 E ProtoTilesConnection: 	at android.os.BinderProxy.transact(BinderProxy.java:592)
+12-25 23:16:51.793   848  3490 E ProtoTilesConnection: 	at aqa.e(AW100017874:5)
+12-25 23:16:51.793   848  3490 E ProtoTilesConnection: 	at arb.a(AW100017874:329)
+12-25 23:16:51.793   848  3490 E ProtoTilesConnection: 	at bof.g(AW100017874:3)
+12-25 23:16:51.793   848  3490 E ProtoTilesConnection: 	at boh.run(AW100017874:38)
+12-25 23:16:51.793   848  3490 E ProtoTilesConnection: 	... 9 more
+12-25 23:16:56.342   875  3894 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{com.google.android.contacts/com.google.android.wearable.contacts.tiles.FavoriteContactsTileService}
+12-25 23:16:56.356   875  3894 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{pl.lipinski.plan/pl.lipinski.plan.watch.PlanTileService}
+12-25 23:16:56.357   875  3894 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{pl.lipinski.plan/pl.lipinski.plan.watch.PlanTileService}
+12-25 23:16:56.373   848  2087 I SysUI   : [CommonTilesDataController]Visible tile updated with id: 1
+12-25 23:16:56.374   848   848 I SysUI   : [TileUiLoader]Loading all tiles at once. firstLoad? true
+12-25 23:16:56.375   875  3894 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{pl.lipinski.plan/pl.lipinski.plan.watch.PlanTileService}
+12-25 23:16:56.467   875  1874 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview bitmap for tile ComponentInfo{pl.lipinski.plan/pl.lipinski.plan.watch.PlanTileService}
+12-25 23:16:57.054   575   606 I ActivityManager: Start proc 3930:pl.lipinski.plan/u0a82 for service {pl.lipinski.plan/pl.lipinski.plan.watch.PlanTileService}
+12-25 23:17:00.187   875  1874 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{com.google.android.contacts/com.google.android.wearable.contacts.tiles.FavoriteContactsTileService}
+12-25 23:17:00.188   875  1874 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{pl.lipinski.plan/pl.lipinski.plan.watch.PlanTileService}
+12-25 23:17:00.189   875  1874 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{pl.lipinski.plan/pl.lipinski.plan.watch.PlanTileService}
+12-25 23:17:00.189   875  1874 I WearServices: [TilesSurfaceController]Tile provider is already visible at index 0
+12-25 23:17:00.201   848  1486 I SysUI   : [CommonTilesDataController]Visible tile removed with id: 1
+12-25 23:17:00.204   848   848 I SysUI   : [TileUiLoader]Loading all tiles at once. firstLoad? true
+12-25 23:17:00.207   848   848 E ProtoTilesTileRenderer: Detach called with container android.widget.FrameLayout{4a5b9d2 V.E...... ......ID 0,0-438,438}, but no attached tile found ComponentInfo{pl.lipinski.plan/pl.lipinski.plan.watch.PlanTileService}
+12-25 23:17:00.211   875  1874 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{pl.lipinski.plan/pl.lipinski.plan.watch.PlanTileService}
+12-25 23:17:00.224   848   848 E ProtoTilesTileRenderer: Detach called with container android.widget.FrameLayout{fc5750d V.E...... ......ID 0,0-438,438}, but no attached tile found ComponentInfo{pl.lipinski.plan/pl.lipinski.plan.watch.PlanTileService}
+12-25 23:17:00.249   875  1874 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{pl.lipinski.plan/pl.lipinski.plan.watch.PlanTileService}
+12-25 23:17:00.253   875  1874 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{pl.lipinski.plan/pl.lipinski.plan.watch.PlanTileService}
+12-25 23:17:00.258   875  1874 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{pl.lipinski.plan/pl.lipinski.plan.watch.PlanTileService}
+12-25 23:17:00.259   848  1486 I SysUI   : [CommonTilesDataController]Visible tile added with id: 2
+12-25 23:17:00.260   848   848 I SysUI   : [TileUiLoader]Loading all tiles at once. firstLoad? true
+12-25 23:17:00.291   875  1874 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{pl.lipinski.plan/pl.lipinski.plan.watch.PlanTileService}
+12-25 23:17:00.294   575  1390 D ActivityManager: sync unfroze 2149 com.google.android.wearable.protolayout.renderer for 6
+12-25 23:17:00.301   848   848 W ProtoTilesTileRenderer: inflateLayout called but no valid timelineEntry has been set ComponentInfo{pl.lipinski.plan/pl.lipinski.plan.watch.PlanTileService}
+12-25 23:17:04.353   848   848 E ProtoTilesTileRenderer: Detach called with container android.widget.FrameLayout{2ebae36 V.E...... ......ID 0,0-438,438}, but no attached tile found ComponentInfo{com.google.android.deskclock/com.google.android.wearable.deskclock.timer.tile.prototile.TimerProtoTileProviderService}

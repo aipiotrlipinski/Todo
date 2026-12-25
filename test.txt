@@ -1,0 +1,9 @@
+
+pl.lipinski.plan.watch.ScreensTest:......
+pl.lipinski.plan.watch.TileTest:.
+
+Time: 76.852
+
+OK (7 tests)
+
+

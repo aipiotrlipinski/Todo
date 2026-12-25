@@ -1,0 +1,314 @@
+Downloading https://services.gradle.org/distributions/gradle-8.11.1-all.zip
+.....................10%......................20%......................30%......................40%......................50%......................60%......................70%......................80%......................90%......................100%
+
+Welcome to Gradle 8.11.1!
+
+Here are the highlights of this release:
+ - Parallel load and store for Configuration Cache
+ - Java compilation errors at the end of the build output
+ - Consolidated report for warnings and deprecations
+
+For more details see https://docs.gradle.org/8.11.1/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+WARNING: Using flatDir should be avoided because it doesn't support any meta-data formats.
+
+> Configure project :capacitor-cordova-android-plugins
+WARNING: Using flatDir should be avoided because it doesn't support any meta-data formats.
+
+> Task :wear:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :wear:preBuild UP-TO-DATE
+> Task :wear:preDebugBuild UP-TO-DATE
+> Task :wear:generateDebugResValues
+> Task :wear:checkDebugAarMetadata
+> Task :wear:mapDebugSourceSetPaths
+> Task :wear:generateDebugResources
+> Task :wear:packageDebugResources
+> Task :wear:createDebugCompatibleScreenManifests
+> Task :wear:extractDeepLinksDebug
+> Task :wear:mergeDebugResources
+> Task :wear:parseDebugLocalResources
+> Task :wear:processDebugMainManifest
+> Task :wear:processDebugManifest
+> Task :wear:processDebugManifestForPackage
+> Task :wear:javaPreCompileDebug
+> Task :wear:preDebugUnitTestBuild UP-TO-DATE
+> Task :wear:javaPreCompileDebugUnitTest
+> Task :wear:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :wear:mergeDebugShaders
+> Task :wear:compileDebugShaders NO-SOURCE
+> Task :wear:generateDebugAssets UP-TO-DATE
+> Task :wear:mergeDebugAssets
+> Task :wear:compressDebugAssets
+> Task :wear:desugarDebugFileDependencies
+> Task :wear:processDebugResources
+> Task :wear:checkDebugDuplicateClasses
+> Task :wear:compileDebugKotlin
+> Task :wear:mergeExtDexDebug
+> Task :wear:compileDebugJavaWithJavac NO-SOURCE
+> Task :wear:bundleDebugClassesToRuntimeJar
+> Task :wear:bundleDebugClassesToCompileJar
+> Task :wear:processDebugJavaRes
+> Task :wear:dexBuilderDebug
+> Task :wear:mergeDebugGlobalSynthetics
+> Task :wear:compileDebugUnitTestKotlin
+> Task :wear:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :wear:processDebugUnitTestJavaRes
+> Task :wear:mergeDebugJavaResource
+> Task :wear:testDebugUnitTest
+> Task :wear:mergeLibDexDebug
+> Task :wear:mergeDebugJniLibFolders
+> Task :wear:mergeProjectDexDebug
+> Task :wear:validateSigningDebug
+> Task :wear:writeDebugAppMetadata
+> Task :wear:mergeDebugNativeLibs
+> Task :wear:writeDebugSigningConfigVersions
+> Task :wear:preDebugAndroidTestBuild SKIPPED
+
+> Task :wear:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so.
+
+> Task :wear:checkDebugAndroidTestAarMetadata
+> Task :wear:generateDebugAndroidTestResValues
+> Task :wear:mapDebugAndroidTestSourceSetPaths
+> Task :wear:generateDebugAndroidTestResources
+> Task :wear:processDebugAndroidTestManifest
+> Task :wear:javaPreCompileDebugAndroidTest
+> Task :wear:mergeDebugAndroidTestResources
+> Task :wear:packageDebug
+> Task :wear:createDebugApkListingFileRedirect
+> Task :wear:assembleDebug
+> Task :wear:mergeDebugAndroidTestShaders
+> Task :wear:compileDebugAndroidTestShaders NO-SOURCE
+> Task :wear:generateDebugAndroidTestAssets UP-TO-DATE
+> Task :wear:mergeDebugAndroidTestAssets
+> Task :wear:compressDebugAndroidTestAssets
+> Task :wear:desugarDebugAndroidTestFileDependencies
+> Task :wear:processDebugAndroidTestResources
+> Task :wear:checkDebugAndroidTestDuplicateClasses
+> Task :wear:compileDebugAndroidTestKotlin
+> Task :wear:compileDebugAndroidTestJavaWithJavac NO-SOURCE
+> Task :wear:dexBuilderDebugAndroidTest
+> Task :wear:mergeDebugAndroidTestGlobalSynthetics
+> Task :wear:processDebugAndroidTestJavaRes
+> Task :wear:mergeLibDexDebugAndroidTest
+> Task :wear:mergeProjectDexDebugAndroidTest
+> Task :wear:mergeDebugAndroidTestJniLibFolders
+> Task :wear:mergeDebugAndroidTestNativeLibs NO-SOURCE
+> Task :wear:stripDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :wear:validateSigningDebugAndroidTest
+> Task :wear:writeDebugAndroidTestSigningConfigVersions
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :wear:mergeDebugAndroidTestJavaResource
+> Task :capacitor-android:preBuild UP-TO-DATE
+> Task :app:javaPreCompileRelease
+> Task :capacitor-android:preReleaseBuild UP-TO-DATE
+> Task :capacitor-cordova-android-plugins:preBuild UP-TO-DATE
+> Task :capacitor-cordova-android-plugins:preReleaseBuild UP-TO-DATE
+> Task :capacitor-android:writeReleaseAarMetadata
+> Task :capacitor-cordova-android-plugins:writeReleaseAarMetadata
+> Task :app:generateReleaseResValues
+> Task :wear:mergeExtDexDebugAndroidTest
+> Task :app:checkReleaseAarMetadata
+> Task :capacitor-android:generateReleaseResValues
+> Task :capacitor-android:generateReleaseResources
+> Task :capacitor-android:packageReleaseResources
+> Task :capacitor-cordova-android-plugins:generateReleaseResValues
+> Task :capacitor-cordova-android-plugins:generateReleaseResources
+> Task :capacitor-cordova-android-plugins:packageReleaseResources
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:generateReleaseResources
+> Task :app:packageReleaseResources
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
+> Task :capacitor-android:extractDeepLinksRelease
+> Task :app:parseReleaseLocalResources
+> Task :capacitor-cordova-android-plugins:extractDeepLinksRelease
+> Task :wear:packageDebugAndroidTest
+> Task :capacitor-android:processReleaseManifest
+> Task :wear:createDebugAndroidTestApkListingFileRedirect
+> Task :wear:assembleDebugAndroidTest
+> Task :capacitor-cordova-android-plugins:processReleaseManifest
+> Task :capacitor-android:compileReleaseLibraryResources
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :capacitor-android:parseReleaseLocalResources
+> Task :capacitor-cordova-android-plugins:compileReleaseLibraryResources
+> Task :app:mergeReleaseResources
+> Task :app:processReleaseManifestForPackage
+> Task :capacitor-cordova-android-plugins:parseReleaseLocalResources
+> Task :capacitor-android:javaPreCompileRelease
+> Task :capacitor-android:generateReleaseRFile
+> Task :capacitor-cordova-android-plugins:generateReleaseRFile
+> Task :capacitor-cordova-android-plugins:javaPreCompileRelease
+> Task :app:processReleaseResources
+
+> Task :capacitor-android:compileReleaseJavaWithJavac
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :capacitor-cordova-android-plugins:compileReleaseJavaWithJavac NO-SOURCE
+> Task :capacitor-cordova-android-plugins:bundleLibCompileToJarRelease
+> Task :app:extractProguardFiles
+> Task :capacitor-android:processReleaseJavaRes NO-SOURCE
+> Task :capacitor-android:extractProguardFiles
+> Task :capacitor-android:bundleLibRuntimeToJarRelease
+> Task :capacitor-android:bundleLibCompileToJarRelease
+> Task :capacitor-android:generateReleaseLintModel
+> Task :app:compileReleaseJavaWithJavac
+> Task :capacitor-android:createFullJarRelease
+> Task :capacitor-android:prepareLintJarForPublish
+> Task :capacitor-cordova-android-plugins:bundleLibRuntimeToJarRelease
+> Task :capacitor-cordova-android-plugins:processReleaseJavaRes NO-SOURCE
+> Task :capacitor-cordova-android-plugins:createFullJarRelease
+> Task :capacitor-cordova-android-plugins:extractProguardFiles
+> Task :capacitor-cordova-android-plugins:generateReleaseLintModel
+> Task :capacitor-cordova-android-plugins:prepareLintJarForPublish
+> Task :capacitor-android:mergeReleaseJniLibFolders
+> Task :app:generateReleaseLintVitalReportModel
+> Task :capacitor-android:mergeReleaseNativeLibs NO-SOURCE
+> Task :capacitor-android:stripReleaseDebugSymbols NO-SOURCE
+> Task :capacitor-android:copyReleaseJniLibsProjectAndLocalJars
+> Task :capacitor-android:extractDeepLinksForAarRelease
+> Task :capacitor-android:extractReleaseAnnotations
+> Task :capacitor-android:mergeReleaseGeneratedProguardFiles
+> Task :capacitor-android:mergeReleaseConsumerProguardFiles
+> Task :capacitor-android:mergeReleaseShaders
+> Task :capacitor-android:compileReleaseShaders NO-SOURCE
+> Task :capacitor-android:generateReleaseAssets UP-TO-DATE
+> Task :capacitor-android:packageReleaseAssets
+> Task :capacitor-android:prepareReleaseArtProfile
+> Task :capacitor-android:mergeReleaseJavaResource
+> Task :capacitor-cordova-android-plugins:mergeReleaseJniLibFolders
+> Task :capacitor-android:syncReleaseLibJars
+> Task :capacitor-android:bundleReleaseLocalLintAar
+> Task :capacitor-cordova-android-plugins:mergeReleaseNativeLibs NO-SOURCE
+> Task :capacitor-cordova-android-plugins:stripReleaseDebugSymbols NO-SOURCE
+> Task :capacitor-cordova-android-plugins:extractDeepLinksForAarRelease
+> Task :capacitor-cordova-android-plugins:copyReleaseJniLibsProjectAndLocalJars
+> Task :capacitor-cordova-android-plugins:extractReleaseAnnotations
+> Task :capacitor-cordova-android-plugins:mergeReleaseGeneratedProguardFiles
+> Task :capacitor-cordova-android-plugins:mergeReleaseConsumerProguardFiles
+> Task :capacitor-cordova-android-plugins:mergeReleaseShaders
+> Task :capacitor-cordova-android-plugins:compileReleaseShaders NO-SOURCE
+> Task :capacitor-cordova-android-plugins:generateReleaseAssets UP-TO-DATE
+> Task :capacitor-cordova-android-plugins:packageReleaseAssets
+> Task :capacitor-cordova-android-plugins:prepareReleaseArtProfile
+> Task :capacitor-cordova-android-plugins:mergeReleaseJavaResource
+> Task :capacitor-cordova-android-plugins:syncReleaseLibJars
+> Task :capacitor-cordova-android-plugins:bundleReleaseLocalLintAar
+> Task :capacitor-android:writeReleaseLintModelMetadata
+> Task :capacitor-cordova-android-plugins:writeReleaseLintModelMetadata
+> Task :capacitor-android:generateReleaseLintVitalModel
+> Task :capacitor-cordova-android-plugins:generateReleaseLintVitalModel
+> Task :app:mergeReleaseJniLibFolders
+> Task :capacitor-android:copyReleaseJniLibsProjectOnly
+> Task :capacitor-cordova-android-plugins:copyReleaseJniLibsProjectOnly
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:mergeReleaseNativeLibs NO-SOURCE
+> Task :app:stripReleaseDebugSymbols NO-SOURCE
+> Task :app:extractReleaseNativeSymbolTables NO-SOURCE
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:dexBuilderRelease
+> Task :app:desugarReleaseFileDependencies
+> Task :app:mergeReleaseStartupProfile
+> Task :capacitor-android:lintVitalAnalyzeRelease
+> Task :capacitor-cordova-android-plugins:lintVitalAnalyzeRelease
+> Task :app:mergeReleaseArtProfile
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseGlobalSynthetics
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:processReleaseJavaRes NO-SOURCE
+> Task :app:mergeReleaseJavaResource
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :capacitor-android:bundleReleaseAar
+> Task :capacitor-android:mapReleaseSourceSetPaths
+> Task :app:lintVitalAnalyzeRelease
+> Task :capacitor-android:mergeReleaseResources
+> Task :app:optimizeReleaseResources
+> Task :capacitor-cordova-android-plugins:bundleReleaseAar
+> Task :capacitor-cordova-android-plugins:mapReleaseSourceSetPaths
+> Task :app:lintVitalReportRelease
+> Task :capacitor-cordova-android-plugins:mergeReleaseResources
+> Task :app:lintVitalRelease
+> Task :app:mergeExtDexRelease
+> Task :wear:buildKotlinToolingMetadata
+> Task :wear:preReleaseBuild UP-TO-DATE
+> Task :capacitor-android:verifyReleaseResources
+> Task :capacitor-cordova-android-plugins:verifyReleaseResources
+> Task :app:mergeDexRelease
+> Task :wear:checkReleaseAarMetadata
+> Task :capacitor-android:assembleRelease
+> Task :capacitor-cordova-android-plugins:assembleRelease
+> Task :wear:generateReleaseResValues
+> Task :wear:mapReleaseSourceSetPaths
+> Task :wear:generateReleaseResources
+> Task :app:compileReleaseArtProfile
+> Task :wear:packageReleaseResources
+> Task :wear:createReleaseCompatibleScreenManifests
+> Task :wear:extractDeepLinksRelease
+> Task :wear:parseReleaseLocalResources
+> Task :wear:mergeReleaseResources
+> Task :wear:processReleaseMainManifest
+> Task :wear:processReleaseManifest
+> Task :wear:javaPreCompileRelease
+> Task :wear:extractProguardFiles
+> Task :wear:mergeReleaseJniLibFolders
+> Task :wear:processReleaseManifestForPackage
+> Task :wear:mergeReleaseNativeLibs
+> Task :wear:processReleaseResources
+> Task :app:packageRelease
+> Task :wear:checkReleaseDuplicateClasses
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+
+> Task :wear:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so.
+
+> Task :wear:mergeReleaseArtProfile
+> Task :wear:mergeReleaseStartupProfile
+> Task :wear:mergeReleaseShaders
+> Task :wear:compileReleaseShaders NO-SOURCE
+> Task :wear:generateReleaseAssets UP-TO-DATE
+> Task :wear:extractReleaseNativeSymbolTables
+> Task :wear:mergeReleaseAssets
+> Task :wear:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :wear:compressReleaseAssets
+> Task :wear:extractReleaseVersionControlInfo
+> Task :wear:collectReleaseDependencies
+> Task :wear:sdkReleaseDependencyData
+> Task :wear:validateSigningRelease
+> Task :wear:writeReleaseAppMetadata
+> Task :wear:writeReleaseSigningConfigVersions
+> Task :wear:optimizeReleaseResources
+> Task :wear:compileReleaseKotlin
+> Task :wear:compileReleaseJavaWithJavac NO-SOURCE
+> Task :wear:generateReleaseLintVitalReportModel
+> Task :wear:mergeReleaseGeneratedProguardFiles
+> Task :wear:processReleaseJavaRes
+> Task :wear:expandReleaseArtProfileWildcards
+> Task :wear:mergeReleaseJavaResource
+> Task :wear:lintVitalAnalyzeRelease
+> Task :wear:minifyReleaseWithR8
+> Task :wear:lintVitalReportRelease
+> Task :wear:lintVitalRelease
+> Task :wear:compileReleaseArtProfile
+> Task :wear:packageRelease
+> Task :wear:createReleaseApkListingFileRedirect
+> Task :wear:assembleRelease
+[Incubating] Problems report is available at: file:///home/runner/work/Todo/Todo/android/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 5m 6s
+229 actionable tasks: 229 executed

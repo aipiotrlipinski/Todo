@@ -1,0 +1,24 @@
+--------- beginning of main
+12-25 23:14:33.435  3222  3222 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 23:14:33.439  3222  3222 I AndroidRuntime: Using default boot image
+12-25 23:14:33.439  3222  3222 I AndroidRuntime: Leaving lock profiling enabled
+12-25 23:14:33.716  3222  3222 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-25 23:14:34.455  3238  3252 I TestRunner: run started: 7 tests
+12-25 23:14:34.455  3238  3252 I TestRunner: started: dataLayer(pl.lipinski.plan.watch.ScreensTest)
+12-25 23:14:39.788  3238  3252 I PlanTest: snapshot written: wear://a7a42f15/plan/snapshot
+12-25 23:14:43.209  3238  3252 I PlanTest: items: [/plan/actions/routine-r4-2026-12-25, /plan/snapshot]
+12-25 23:14:45.525  3238  3252 I TestRunner: finished: dataLayer(pl.lipinski.plan.watch.ScreensTest)
+12-25 23:14:45.527  3238  3252 I TestRunner: started: navy(pl.lipinski.plan.watch.ScreensTest)
+12-25 23:14:56.062  3238  3252 I TestRunner: finished: navy(pl.lipinski.plan.watch.ScreensTest)
+12-25 23:14:56.077  3238  3252 I TestRunner: started: green(pl.lipinski.plan.watch.ScreensTest)
+12-25 23:15:06.045  3238  3252 I TestRunner: finished: green(pl.lipinski.plan.watch.ScreensTest)
+12-25 23:15:06.051  3238  3252 I TestRunner: started: tickingWorks(pl.lipinski.plan.watch.ScreensTest)
+12-25 23:15:08.601  3238  3252 I TestRunner: finished: tickingWorks(pl.lipinski.plan.watch.ScreensTest)
+12-25 23:15:08.603  3238  3252 I TestRunner: started: timesOfDay(pl.lipinski.plan.watch.ScreensTest)
+12-25 23:15:18.460  3238  3252 I TestRunner: finished: timesOfDay(pl.lipinski.plan.watch.ScreensTest)
+12-25 23:15:18.461  3238  3252 I TestRunner: started: addedTasksWait(pl.lipinski.plan.watch.ScreensTest)
+12-25 23:15:23.054  3238  3252 I TestRunner: finished: addedTasksWait(pl.lipinski.plan.watch.ScreensTest)
+12-25 23:15:23.059  3238  3252 I TestRunner: started: states(pl.lipinski.plan.watch.TileTest)
+12-25 23:15:51.305  3238  3252 I TestRunner: finished: states(pl.lipinski.plan.watch.TileTest)
+12-25 23:15:51.307  3238  3252 I TestRunner: run finished: 7 tests, 0 failed, 0 ignored
+12-25 23:15:51.327  3222  3222 I AndroidRuntime: VM exiting with result code 0.

@@ -1,0 +1,6 @@
+Broadcasting: Intent { act=com.google.android.wearable.app.DEBUG_SURFACE flg=0x400000 (has extras) }
+Broadcast completed: result=1, data="Index=[0]"
+    topResumedActivity=ActivityRecord{210044364 u0 com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.wear2.WearRemoteInputActivity t43}
+  ResumedActivity: ActivityRecord{210044364 u0 com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.wear2.WearRemoteInputActivity t43}
+Broadcasting: Intent { act=com.google.android.wearable.app.DEBUG_SURFACE flg=0x400000 (has extras) }
+Broadcast completed: result=1, data="Index=[0]"

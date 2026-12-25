@@ -1,0 +1,24 @@
+  system-images;android-25;android-wear;armeabi-v7a                               | 3                 | Android Wear ARM EABI v7a System Image                                          
+  system-images;android-25;android-wear;x86                                       | 3                 | Android Wear Intel x86 Atom System Image                                        
+  system-images;android-26;android-wear;x86                                       | 4                 | Android Wear Intel x86 Atom System Image                                        
+  system-images;android-28;android-wear;x86                                       | 9                 | Wear OS Intel x86 Atom System Image                                             
+  system-images;android-30;android-wear-cn;arm64-v8a                              | 12                | China version of Wear OS 3 ARM 64 v8a System Image                              
+  system-images;android-30;android-wear-cn;x86                                    | 12                | China version of Wear OS 3 Intel x86 Atom System Image                          
+  system-images;android-30;android-wear;arm64-v8a                                 | 12                | Wear OS 3 ARM 64 v8a System Image                                               
+  system-images;android-30;android-wear;x86                                       | 12                | Wear OS 3 Intel x86 Atom System Image                                           
+  system-images;android-33;android-wear;arm64-v8a                                 | 4                 | Wear OS 4 ARM 64 v8a System Image                                               
+  system-images;android-33;android-wear;x86_64                                    | 4                 | Wear OS 4 Intel x86_64 Atom System Image                                        
+  system-images;android-34;android-wear;arm64-v8a                                 | 1                 | Wear OS 5 ARM 64 v8a System Image                                               
+  system-images;android-34;android-wear;x86_64                                    | 1                 | Wear OS 5 Intel x86_64 Atom System Image                                        
+  system-images;android-35-ext15;android-wear;arm64-v8a                           | 1                 | Wear OS 5.1 ARM 64 v8a System Image                                             
+  system-images;android-35-ext15;android-wear;x86_64                              | 1                 | Wear OS 5.1 Intel x86_64 Atom System Image                                      
+  system-images;android-36.1;android-wear-signed;arm64-v8a                        | 1                 | Wear OS 6.1 ARM 64 v8a System Image (signed)                                    
+  system-images;android-36.1;android-wear-signed;x86_64                           | 1                 | Wear OS 6.1 Intel x86_64 Atom System Image (signed)                             
+  system-images;android-36;ai-glasses;arm64-v8a                                   | 6                 | Intelligent Eyewear ARM 64 v8a System Image (Developer Preview)                 
+  system-images;android-36;ai-glasses;x86_64                                      | 6                 | Intelligent Eyewear Intel x86_64 Atom System Image (Developer Preview)          
+  system-images;android-36;android-wear-signed;arm64-v8a                          | 1                 | Wear OS 6.0 ARM 64 v8a System Image (signed)                                    
+  system-images;android-36;android-wear-signed;x86_64                             | 1                 | Wear OS 6.0 Intel x86_64 Atom System Image (signed)                             
+  system-images;android-37.0;android-wear-signed;arm64-v8a                        | 1                 | Wear OS 7.0 ARM 64 v8a System Image (signed)                                    
+  system-images;android-37.0;android-wear-signed;x86_64                           | 1                 | Wear OS 7.0 Intel x86_64 Atom System Image (signed)                             
+  system-images;android-37.2;android-wear-signed;arm64-v8a                        | 1                 | Wear OS 7.1 ARM 64 v8a System Image (signed)                                    
+  system-images;android-37.2;android-wear-signed;x86_64                           | 1                 | Wear OS 7.1 Intel x86_64 Atom System Image (signed)                             
