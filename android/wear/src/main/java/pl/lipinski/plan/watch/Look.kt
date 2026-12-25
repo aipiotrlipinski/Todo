@@ -87,11 +87,13 @@ private val Green = Look(
     titleFont = Serif, titleSize = 27.sp,
 )
 
+fun lookOf(green: Boolean) = if (green) Green else Navy
+
 val LocalLook = staticCompositionLocalOf { Navy }
 
 @Composable
 fun PlanTheme(green: Boolean, content: @Composable () -> Unit) {
-    val look = if (green) Green else Navy
+    val look = lookOf(green)
     CompositionLocalProvider(LocalLook provides look) {
         MaterialTheme(
             colorScheme = ColorScheme(

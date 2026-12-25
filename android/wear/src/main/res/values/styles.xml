@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="tile_description">Postęp dnia, najbliższa rutyna i zadanie do odhaczenia</string>
     <color name="ic_launcher_background">#6D4AFF</color>
     <style name="PlanTheme" parent="@android:style/Theme.DeviceDefault">
         <item name="android:windowBackground">@android:color/black</item>

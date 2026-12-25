@@ -35,23 +35,6 @@ class ScreensTest {
     private val app: Context = inst.targetContext
     private val d = LocalDate.now()
 
-    private fun sample(style: String, at: Long) = """{"v":1,"style":"$style","at":$at,
-      "routines":[
-        {"id":"r1","name":"Szklanka wody","weekdays":[],"part":"morning"},
-        {"id":"r2","name":"Śniadanie z synem bez telefonu","weekdays":[],"part":"morning"},
-        {"id":"r3","name":"Spacer w przerwie","weekdays":[],"part":"day"},
-        {"id":"r4","name":"Siłownia","weekdays":[],"part":"evening"},
-        {"id":"r5","name":"30 min nauki AI","weekdays":[],"part":"evening"},
-        {"id":"r6","name":"Czytanie","weekdays":[],"part":null}],
-      "marks":{"r1|$d":true,"r3|$d":false},
-      "tasks":[
-        {"id":"t0","title":"Przegląd grafiku zmian","due":"$d","time":null,"priority":4,"estimate":null,"color":"#1f5fae","project":"Magazyn","repeats":false,"doneOn":"$d"},
-        {"id":"t1","title":"Oddać dokumenty do księgowości","due":"${d.minusDays(2)}","time":null,"priority":1,"estimate":15,"color":"#8e2b4c","project":"Dom","repeats":false,"doneOn":null},
-        {"id":"t2","title":"Raport dostaw za tydzień","due":"$d","time":"14:00","priority":2,"estimate":30,"color":"#1f5fae","project":"Magazyn","repeats":false,"doneOn":null},
-        {"id":"t3","title":"Kupić mleko i chleb","due":"$d","time":null,"priority":4,"estimate":null,"color":null,"project":null,"repeats":false,"doneOn":null},
-        {"id":"t4","title":"Lekcja o promptach","due":"$d","time":"20:30","priority":3,"estimate":30,"color":"#673b7c","project":"Nauka AI","repeats":true,"doneOn":null},
-        {"id":"t5","title":"Na jutro","due":"${d.plusDays(1)}","time":null,"priority":4,"estimate":null,"color":null,"project":null,"repeats":false,"doneOn":null}]}"""
-
     private fun seed(style: String, at: Long) {
         app.getSharedPreferences("plan", Context.MODE_PRIVATE).edit().putString("snapshot", sample(style, at)).commit()
     }
@@ -150,3 +133,21 @@ class ScreensTest {
         }
     }
 }
+
+/** A day as the phone would send it. */
+fun sample(style: String, at: Long, d: LocalDate = LocalDate.now()) = """{"v":1,"style":"$style","at":$at,
+  "routines":[
+    {"id":"r1","name":"Szklanka wody","weekdays":[],"part":"morning"},
+    {"id":"r2","name":"Śniadanie z synem bez telefonu","weekdays":[],"part":"morning"},
+    {"id":"r3","name":"Spacer w przerwie","weekdays":[],"part":"day"},
+    {"id":"r4","name":"Siłownia","weekdays":[],"part":"evening"},
+    {"id":"r5","name":"30 min nauki AI","weekdays":[],"part":"evening"},
+    {"id":"r6","name":"Czytanie","weekdays":[],"part":null}],
+  "marks":{"r1|$d":true,"r3|$d":false},
+  "tasks":[
+    {"id":"t0","title":"Przegląd grafiku zmian","due":"$d","time":null,"priority":4,"estimate":null,"color":"#1f5fae","project":"Magazyn","repeats":false,"doneOn":"$d"},
+    {"id":"t1","title":"Oddać dokumenty do księgowości","due":"${d.minusDays(2)}","time":null,"priority":1,"estimate":15,"color":"#8e2b4c","project":"Dom","repeats":false,"doneOn":null},
+    {"id":"t2","title":"Raport dostaw za tydzień","due":"$d","time":"14:00","priority":2,"estimate":30,"color":"#1f5fae","project":"Magazyn","repeats":false,"doneOn":null},
+    {"id":"t3","title":"Kupić mleko i chleb","due":"$d","time":null,"priority":4,"estimate":null,"color":null,"project":null,"repeats":false,"doneOn":null},
+    {"id":"t4","title":"Lekcja o promptach","due":"$d","time":"20:30","priority":3,"estimate":30,"color":"#673b7c","project":"Nauka AI","repeats":true,"doneOn":null},
+    {"id":"t5","title":"Na jutro","due":"${d.plusDays(1)}","time":null,"priority":4,"estimate":null,"color":null,"project":null,"repeats":false,"doneOn":null}]}"""

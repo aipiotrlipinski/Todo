@@ -27,6 +27,13 @@ fun skyAt(hour: Int) = when (hour) {
     else -> Sky.NIGHT
 }
 
+/** The part of the day routines are meant for right now. */
+fun partAt(hour: Int) = when (skyAt(hour)) {
+    Sky.MORNING -> Part.MORNING
+    Sky.DAY -> Part.DAY
+    else -> Part.EVENING
+}
+
 data class Routine(val id: String, val name: String, val weekdays: Set<Int>, val part: Part) {
     /** 0 = Monday; empty = every day */
     fun appliesOn(d: LocalDate) = weekdays.isEmpty() || (d.dayOfWeek.value - 1) in weekdays
@@ -162,11 +169,7 @@ fun dayView(s: Snapshot, pending: Map<String, Action>, now: LocalDateTime): DayV
     val marks = pending.values.filterIsInstance<Action.RoutineMark>().filter { it.date == date }.associateBy { it.id }
     val ticks = pending.values.filterIsInstance<Action.TaskDone>().associateBy { it.id }
 
-    val current = when (skyAt(now.hour)) {
-        Sky.MORNING -> Part.MORNING
-        Sky.DAY -> Part.DAY
-        else -> Part.EVENING
-    }
+    val current = partAt(now.hour)
     val rows = s.routines.filter { it.appliesOn(date) }.map { r ->
         val own = marks[r.id]
         val phone = s.marks["${r.id}|$date"]?.let { if (it) Mark.DONE else Mark.MISSED }

@@ -29,6 +29,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -65,10 +66,11 @@ import java.time.format.DateTimeFormatter
 
 private val DAYS = listOf("pon.", "wt.", "śr.", "czw.", "pt.", "sob.", "nd.")
 private val MONTHS = listOf("sty", "lut", "mar", "kwi", "maj", "cze", "lip", "sie", "wrz", "paź", "lis", "gru")
-private fun short(d: LocalDate) = "${d.dayOfMonth} ${MONTHS[d.monthValue - 1]}"
+fun short(d: LocalDate) = "${d.dayOfMonth} ${MONTHS[d.monthValue - 1]}"
 private fun withDay(d: LocalDate) = "${DAYS[d.dayOfWeek.value - 1]} ${short(d)}"
 
 private val SIDE = 9.dp
+private const val ADD_PAGE = 2
 
 @Composable
 fun PlanApp(
@@ -77,6 +79,9 @@ fun PlanApp(
     onToggle: (TaskRow) -> Unit,
     onAdd: (String) -> Unit,
     onDiscard: (Action.Add) -> Unit,
+    /** opened with the microphone on the tile: go to "Dodaj" and listen */
+    dictate: Boolean = false,
+    onDictate: () -> Unit = {},
 ) {
     val snapshot = state.snapshot
     AppScaffold {
@@ -86,14 +91,15 @@ fun PlanApp(
         }
         val day = dayView(snapshot, state.pending, state.now)
         val hour = state.now.hour
-        val pager = rememberPagerState { 3 }
+        val pager = rememberPagerState(initialPage = if (dictate) ADD_PAGE else 0) { 3 }
+        LaunchedEffect(dictate) { if (dictate) pager.scrollToPage(ADD_PAGE) }
         HorizontalPagerScaffold(pagerState = pager, pageIndicator = { HorizontalPageIndicator(pagerState = pager) }) {
             HorizontalPager(state = pager) { page ->
                 AnimatedPage(pageIndex = page, pagerState = pager) {
                     when (page) {
                         0 -> Routines(day, hour, onMark)
                         1 -> Today(day, hour, snapshot.at, onToggle)
-                        else -> Add(day, hour, onAdd, onDiscard)
+                        else -> Add(day, hour, onAdd, onDiscard, dictate, onDictate)
                     }
                 }
             }
@@ -280,7 +286,7 @@ private fun TaskItem(row: TaskRow, today: LocalDate, onToggle: (TaskRow) -> Unit
 private const val INPUT = "zadanie"
 
 @Composable
-private fun Add(day: DayView, hour: Int, onAdd: (String) -> Unit, onDiscard: (Action.Add) -> Unit) {
+private fun Add(day: DayView, hour: Int, onAdd: (String) -> Unit, onDiscard: (Action.Add) -> Unit, dictate: Boolean, onDictate: () -> Unit) {
     val look = LocalLook.current
     val view = LocalView.current
     val added = { text: String? ->
@@ -311,6 +317,12 @@ private fun Add(day: DayView, hour: Int, onAdd: (String) -> Unit, onDiscard: (Ac
             )
         } catch (e: ActivityNotFoundException) {
             type()
+        }
+    }
+    LaunchedEffect(dictate) {
+        if (dictate) {
+            onDictate()
+            speak()
         }
     }
     Page {
