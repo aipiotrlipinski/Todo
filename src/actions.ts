@@ -1,3 +1,4 @@
+import { PROJECT_COLORS } from './palette';
 import { db, newId } from './db';
 import type { AiTask } from './ai';
 import type { NamedRef, Parsed } from './parser';
@@ -5,7 +6,7 @@ import { nextDueAfterDone } from './recurrence';
 import { checkId } from './routines';
 import type { Goal, Label, Project, Routine, Stage, Task } from './types';
 
-export const PROJECT_COLORS = ['#6D4AFF', '#1F9D6B', '#E07B12', '#2F7BE5', '#D6457A', '#8A6B2E', '#4B9DB0', '#7B8494'];
+export { PROJECT_COLORS };
 
 const now = () => Date.now();
 

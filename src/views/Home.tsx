@@ -6,6 +6,7 @@ import { capacity } from '../planner';
 import { inboxTasks, todayTasks } from '../selectors';
 import { planWindowFor, useData, useUI } from '../store';
 import { dayLoad, nextPoint } from '../week';
+import { Header } from './Header';
 
 function greeting(h: number) {
   if (h < 5 || h >= 18) return 'Dobry wieczór';
@@ -32,12 +33,9 @@ export function Home() {
   const worst = loads.filter((l) => l.over > 0).sort((a, b) => b.over - a.over)[0];
 
   return (
+    <>
+    <Header title={greeting(now.getHours())} eyebrow={`${formatLong(today)} · ${list.length + overdue.length} zadań · wolne ${formatMinutes(cap.free)}`} />
     <div className="home">
-      <header className="home-head">
-        <h1>{greeting(now.getHours())}</h1>
-        <p className="muted">{formatLong(today)} · {list.length + overdue.length} zadań · wolne {formatMinutes(cap.free)}</p>
-      </header>
-
       <div className="home-grid">
         <section className="panel tile" aria-labelledby="h-top">
           <h2 id="h-top" className="tile-head">Najważniejsze dziś<button type="button" className="link-btn" onClick={() => setView({ kind: 'today' })}>Dziś →</button></h2>
@@ -107,5 +105,6 @@ export function Home() {
         </section>
       </div>
     </div>
+    </>
   );
 }

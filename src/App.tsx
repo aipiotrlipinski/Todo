@@ -41,8 +41,8 @@ const typingIn = (el: EventTarget | null) =>
   el instanceof HTMLElement && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName));
 
 export function App() {
-  const theme = useTheme();
   const now = useNow();
+  const theme = useTheme(now.getHours());
   const { tasks } = useData();
   const [view, setViewState] = useState<View>(readView);
   const [editing, setEditing] = useState<string | null>(null);

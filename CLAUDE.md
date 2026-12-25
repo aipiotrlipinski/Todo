@@ -33,8 +33,10 @@ przenoszenie przez Ustawienia → kopia JSON.
 ## Decyzje (ustalone z Piotrem)
 - Jedna osoba, PC, aplikacja w przeglądarce, dane lokalnie (IndexedDB przez Dexie).
 - Otwierana dwuklikiem z pliku (vite-plugin-singlefile), bez serwera.
-- Wygląd: na PC karty z wersji 3, na telefonie (≤860px) płasko jak w Todoist; ciemny motyw z wersji 2; czcionka Plus Jakarta Sans
-  (wbudowana), akcent #6D4AFF jasny / #A594FF ciemny, panele radius 20, wiersze 14.
+- Wygląd: dwa style do wyboru (makiety: https://claude.ai/artifact/DzSyV7bMMBmFyVkxeb9mZu, strona „Kolory”): „Granat i koniak” (domyślny)
+  i „Butelkowa zieleń” (krajobraz w nagłówku zmienia się z porą dnia, tytuły DM Serif Display). Oba w wersji jasnej i ciemnej. Karty także na telefonie.
+  Wybór w localStorage `plan.style`; przycisk „Zmień styl” na górze menu (na telefonie zakładka Projekty) i w Ustawieniach.
+- Kolor zadania = kolor projektu (kółko, plakietka, blok na osi dnia); priorytet 1–3 = chorągiewka przy tytule.
 - Motyw: domyślnie z systemu, przełącznik w menu zapamiętuje wybór (localStorage `plan.theme`).
 - Planista: najpierw algorytm (bez AI), AI później.
 - Zadania powtarzalne i podzadania są w MVP.
@@ -53,7 +55,9 @@ przenoszenie przez Ustawienia → kopia JSON.
 - `src/actions.ts` – wszystkie zapisy do bazy, eksport/import kopii
 - `src/selectors.ts` – filtrowanie i sortowanie list; `nowCandidates` dla widoku Teraz (testy w `selectors.test.ts`)
 - `src/store.tsx` – DataProvider (useLiveQuery), UI context (openTask, openAssistant), ustawienia (okna planu dnia, stałe punkty, domyślny szacunek, godzina/dzień przeglądu, klucz i model AI)
-- `src/theme.ts` – motyw
+- `src/theme.ts` – styl (granat/zielen), motyw jasny/ciemny i pora dnia; ustawia `data-style`, `data-theme`, `data-part` na `<html>` (to samo robi skrypt w `index.html` przed pierwszym rysowaniem)
+- `src/themes.css` – wszystkie kolory obu stylów i krajobrazy; `src/styles.css` – układ, używa tylko zmiennych. W `.panel.header` zmienne są podmienione na paletę nagłówka
+- `src/palette.ts` – kolory projektów i celów; `tone()` zamienia stare jaskrawe kolory na głębokie tylko przy wyświetlaniu (dane bez zmian) (testy w `palette.test.ts`)
 - `src/App.tsx` – układ, widoki, skróty (Q, A = asystent, G+T/I/U/S/N/C/R/W/P/H; H = Rutyny), toast z „Cofnij”
 - `src/components/sortable.tsx` – przeciąganie (dnd-kit): uchwyt, czujniki, komunikaty po polsku
 - `src/components/BottomNav.tsx` – dolny pasek na telefonie (≤860px): Skrzynka, Dziś, Nadchodzące, Rutyny (licznik pozostałych na dziś), Cele, Projekty; „Projekty” = widok `browse` (menu na pełny ekran: projekty, etykiety, ustawienia, motyw). Na PC pasek ukryty, menu boczne bez zmian.
@@ -71,7 +75,9 @@ przenoszenie przez Ustawienia → kopia JSON.
 - `src/todoist.ts` – import z Todoist: API v1 (token, na telefonie przez CapacitorHttp) albo pliki CSV; projekty, sekcje→etapy, podzadania, etykiety, daty, powtarzanie; bez duplikatów (testy w `todoist.test.ts`)
 - `src/native.ts` + `android/.../PlanBarsPlugin.java` – w APK: wysokość paska stanu/nawigacji (`--safe-top`, `--safe-bottom` w CSS) i kolor ikon paska zgodny z motywem
 
-## Stan (2026-11-03, wersja 4: nowe widoki)
+## Stan (2026-12-25, wersja 5: kolory)
+Zrobione 2026-12-25: dwa style kolorów z przełącznikiem, kolorowy nagłówek na każdym ekranie, rutyny w kartach wg pory dnia, postęp dnia na Dziś, „Nadchodzące” na dolnym pasku = „Wkrótce”.
+Odłożone: uproszczenie układu do Dziś / Jutro / Później (makiety na tej samej planszy, strona „Prostszy układ”) — Piotr: obecny układ jest w porządku. Ikona aplikacji na Androidzie nadal fioletowa.
 Zrobione 2026-11-03 (później): Rutyny (nowy widok, dolny pasek + menu, kopia JSON obejmuje rutyny) i przebudowane Cele (lista po terminie, ekran celu z zadaniami projektów).
 Zrobione 2026-11-03 (z 5 makiet wybrane 1, 2 i 5, makiety: https://claude.ai/artifact/8AWwmqPYQAwQycRSbSza2F):
 (1) oś dnia z przeciąganiem — zadanie z listy na oś = godzina, blok przesuwany, dolna krawędź = szacunek, blok upuszczony na listę traci godzinę, „Cofnij” w toaście;
@@ -103,3 +109,4 @@ przy otwartym oknie zadania kliknięcie podzadania otwiera je bez zapisu zmian r
 - [x] Oś dnia z przeciąganiem, tablica tygodnia i etapów, Pulpit (makiety 1, 2, 5)
 - [x] Rutyny — codzienne rzeczy do odhaczenia (dolny pasek)
 - [x] Cele z terminem w dolnym pasku; kliknięcie celu → wszystkie projekty i zadania celu
+- [x] Więcej kolorów, elegancko: style „Granat i koniak” i „Butelkowa zieleń” z przełączaniem

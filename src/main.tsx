@@ -1,4 +1,5 @@
 import '@fontsource-variable/plus-jakarta-sans/wght.css';
+import './themes.css';
 import './styles.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';

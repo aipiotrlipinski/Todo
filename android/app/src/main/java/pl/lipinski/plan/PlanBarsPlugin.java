@@ -51,11 +51,12 @@ public class PlanBarsPlugin extends Plugin {
     @PluginMethod
     public void setStyle(PluginCall call) {
         boolean dark = Boolean.TRUE.equals(call.getBoolean("dark", true));
+        boolean navDark = Boolean.TRUE.equals(call.getBoolean("navDark", dark));
         getActivity().runOnUiThread(() -> {
             Window w = getActivity().getWindow();
             WindowInsetsControllerCompat c = WindowCompat.getInsetsController(w, w.getDecorView());
             c.setAppearanceLightStatusBars(!dark);
-            c.setAppearanceLightNavigationBars(!dark);
+            c.setAppearanceLightNavigationBars(!navDark);
         });
         call.resolve();
     }

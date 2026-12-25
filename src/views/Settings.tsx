@@ -5,11 +5,11 @@ import { newId } from '../db';
 import type { FixedBlock } from '../planner';
 import { AI_MODELS } from '../ai';
 import { useData, useUI, type PlanWindow } from '../store';
-import type { ThemePref } from '../theme';
+import { STYLES, type Theme } from '../theme';
 import { Header } from './Header';
 import { TodoistImport } from './TodoistImport';
 
-export function Settings({ theme }: { theme: { pref: ThemePref; choose: (p: ThemePref) => void } }) {
+export function Settings({ theme }: { theme: Theme }) {
   const { settings, tasks } = useData();
   const { today, toast } = useUI();
   const fileRef = useRef<HTMLInputElement>(null);
@@ -105,7 +105,14 @@ export function Settings({ theme }: { theme: { pref: ThemePref; choose: (p: Them
         </div>
 
         <div className="settings-group">
-          <h2 className="panel-title">Motyw</h2>
+          <h2 className="panel-title">Wygląd</h2>
+          <div className="segmented wide" role="group" aria-label="Styl kolorów">
+            {STYLES.map((s) => (
+              <button key={s.value} type="button" className={theme.style === s.value ? 'on' : ''} aria-pressed={theme.style === s.value} onClick={() => theme.chooseStyle(s.value)}>
+                <span className={`style-dot style-${s.value}`} /> {s.name}
+              </button>
+            ))}
+          </div>
           <div className="segmented wide" role="group" aria-label="Motyw">
             {([['system', 'Jak w systemie'], ['light', 'Jasny'], ['dark', 'Ciemny']] as const).map(([v, l]) => (
               <button key={v} type="button" className={theme.pref === v ? 'on' : ''} aria-pressed={theme.pref === v} onClick={() => theme.choose(v)}>{l}</button>

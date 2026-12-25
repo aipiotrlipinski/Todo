@@ -6,13 +6,13 @@ import { daysBetween } from '../dates';
 import { inboxTasks, projectProgress, subprojectsOf, todayTasks, topProjects } from '../selectors';
 import { routinesLeftToday } from '../routines';
 import { useData, useUI } from '../store';
-import type { ThemePref } from '../theme';
+import { STYLES, type Theme } from '../theme';
 import type { Project, View } from '../types';
 import { IconBoard, IconHome, IconInbox, IconLogo, IconMoon, IconGoal, IconNow, IconPlus, IconReview, IconRoutine, IconSettings, IconSun, IconToday, IconUpcoming } from './icons';
 import { dragA11y, SortableRow, useDragSensors } from './sortable';
 
 interface Props {
-  theme: { resolved: 'light' | 'dark'; choose: (p: ThemePref) => void };
+  theme: Theme;
 }
 
 const same = (a: View, b: View) => (a.kind === 'goal' && b.kind === 'goals') || sameExact(a, b);
@@ -112,6 +112,10 @@ export function Sidebar({ theme }: Props) {
       <div className="brand">
         <span className="brand-mark"><IconLogo /></span>
         <span className="brand-name">Plan</span>
+        <button type="button" className="brand-style" onClick={() => theme.chooseStyle(theme.style === 'granat' ? 'zielen' : 'granat')}
+          title={`Styl: ${STYLES.find((x) => x.value === theme.style)?.name}. Kliknij, aby zmienić`}>
+          <span className={`style-dot style-${theme.style === 'granat' ? 'zielen' : 'granat'}`} /> Zmień styl
+        </button>
       </div>
 
       <div className="nav-group nav-main">
@@ -184,6 +188,13 @@ export function Sidebar({ theme }: Props) {
           </button>
         )}
         {nav({ kind: 'settings' }, 'Ustawienia', <IconSettings />)}
+        <div className="segmented" role="group" aria-label="Styl kolorów">
+          {STYLES.map((s) => (
+            <button key={s.value} type="button" title={s.name} aria-pressed={theme.style === s.value} className={theme.style === s.value ? 'on' : ''} onClick={() => theme.chooseStyle(s.value)}>
+              <span className={`style-dot style-${s.value}`} /> {s.label}
+            </button>
+          ))}
+        </div>
         <div className="segmented" role="group" aria-label="Motyw">
           <button type="button" aria-pressed={theme.resolved === 'light'} className={theme.resolved === 'light' ? 'on' : ''} onClick={() => theme.choose('light')}>
             <IconSun /> Jasny

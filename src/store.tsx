@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { db } from './db';
 import { toISO, weekdayIndex } from './dates';
+import { tone } from './palette';
 import type { FixedBlock } from './planner';
 import { addDays } from './dates';
 import type { Goal, Label, Project, Routine, RoutineCheck, Stage, Task, View } from './types';
@@ -91,16 +92,18 @@ export function useNow(): Date {
 
 export function DataProvider({ children, loading }: { children: ReactNode; loading: ReactNode }) {
   const tasks = useLiveQuery(() => db.tasks.toArray(), []);
-  const projects = useLiveQuery(() => db.projects.orderBy('order').toArray(), []);
+  const projectRows = useLiveQuery(() => db.projects.orderBy('order').toArray(), []);
   const stages = useLiveQuery(() => db.stages.orderBy('order').toArray(), []);
   const labels = useLiveQuery(() => db.labels.toArray(), []);
   const settingRows = useLiveQuery(() => db.settings.toArray(), []);
-  const goals = useLiveQuery(() => db.goals.orderBy('order').toArray(), []);
+  const goalRows = useLiveQuery(() => db.goals.orderBy('order').toArray(), []);
   const routines = useLiveQuery(() => db.routines.orderBy('order').toArray(), []);
   const routineChecks = useLiveQuery(() => db.routineChecks.where('date').aboveOrEqual(addDays(toISO(new Date()), -400)).toArray(), []);
 
   const value = useMemo<Data | null>(() => {
-    if (!tasks || !projects || !stages || !labels || !settingRows || !goals || !routines || !routineChecks) return null;
+    if (!tasks || !projectRows || !stages || !labels || !settingRows || !goalRows || !routines || !routineChecks) return null;
+    const projects = projectRows.map((p) => ({ ...p, color: tone(p.color) }));
+    const goals = goalRows.map((g) => ({ ...g, color: tone(g.color) }));
     const s = { ...DEFAULT_SETTINGS };
     for (const r of settingRows) (s as Record<string, unknown>)[r.key] = r.value;
     return {
@@ -118,7 +121,7 @@ export function DataProvider({ children, loading }: { children: ReactNode; loadi
       stageById: new Map(stages.map((x) => [x.id, x])),
       labelById: new Map(labels.map((l) => [l.id, l])),
     };
-  }, [tasks, projects, stages, labels, settingRows, goals, routines, routineChecks]);
+  }, [tasks, projectRows, stages, labels, settingRows, goalRows, routines, routineChecks]);
 
   if (!value) return <>{loading}</>;
   return <DataCtx.Provider value={value}>{children}</DataCtx.Provider>;

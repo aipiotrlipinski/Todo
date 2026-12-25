@@ -1,0 +1,236 @@
+/* Colour styles. <html data-style="granat|zielen" data-theme="light|dark" data-part="morning|day|evening|night">
+   Granat = "Granat i koniak", Zieleń = "Butelkowa zieleń" (mock-ups: https://claude.ai/artifact/DzSyV7bMMBmFyVkxeb9mZu). */
+
+@font-face {
+  font-family: 'DM Serif Display'; font-weight: 400; font-display: swap;
+  src: url('../node_modules/@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122;
+}
+@font-face {
+  font-family: 'DM Serif Display'; font-weight: 400; font-display: swap;
+  src: url('../node_modules/@fontsource/dm-serif-display/files/dm-serif-display-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0100-02FF, U+1E00-1EFF;
+}
+
+/* ---------- Header colours (the same in light and dark) ---------- */
+:root {
+  --head: #14264b; --head-text: #ffffff; --head-muted: #b9c6e2; --head-track: #30457a; --head-fill: #e3aa4c;
+  --head-btn: #24396b; --head-btn-hover: #2e477f; --head-strip: var(--head);
+  --fab: #8e2b4c; --on-fab: #ffffff; --badge: #8e2b4c; --block: #1f5fae; --tile: #8e2b4c;
+  --title-font: inherit; --title-size: 30px; --title-weight: 800; --title-spacing: -0.02em;
+}
+[data-style='zielen'] {
+  --head: #12382f; --head-muted: #cfe3da; --head-track: #2d5a4d; --head-fill: #f2c879;
+  --head-btn: #24503f; --head-btn-hover: #2f6350; --head-strip: var(--sky);
+  --fab: #c2402b; --badge: #c2402b; --block: #1b6a54; --tile: #673b7c;
+  --title-font: 'DM Serif Display', Georgia, serif; --title-size: 38px; --title-weight: 400; --title-spacing: 0;
+}
+
+/* ---------- Style 1: Granat i koniak ---------- */
+:root,
+[data-style='granat'][data-theme='light'] {
+  color-scheme: light;
+  --panel: #ffffff;
+  --panel-border: #ffffff;
+  --p1: #c4282d;
+  --p2: #b05a06;
+  --p3: #1f5fae;
+  --on-accent: #ffffff;
+  --green-bg: #dff0e8;
+  --green-text: #146c47;
+  --warn-bg: #fff1dc;
+  --warn-text: #6b4508;
+  --danger: #b8232f;
+  --seg-on: #ffffff;
+  --overlay: rgba(16, 24, 40, 0.42);
+  --on-part: #ffffff;
+  --bg: #eff2f8;
+  --sub: #eef1f7;
+  --sub-hover: #e3e8f2;
+  --input: #f3f5fa;
+  --input-border: #e1e6f0;
+  --row-border: #e6eaf2;
+  --line: #e6eaf2;
+  --track: #dfe4ee;
+  --text: #16203a;
+  --text-soft: #38435f;
+  --muted: #56617c;
+  --check: #7f8aa6;
+  --accent: #14264b;
+  --accent-soft: #e3edfb;
+  --accent-soft-text: #14264b;
+  --link: #1f5fae;
+  --shadow: 0 1px 3px rgba(20, 38, 75, 0.08);
+  --toast-bg: #14264b;
+  --toast-text: #ffffff;
+  --nav-on: #14264b;
+  --nav-on-text: #ffffff;
+  --am: #935407;
+  --am-soft: #fcefd6;
+  --day: #1f5fae;
+  --day-soft: #e3edfb;
+  --pm: #8e2b4c;
+  --pm-soft: #f9e4eb;
+}
+
+[data-style='granat'][data-theme='dark'] {
+  color-scheme: dark;
+  --p1: #f87171;
+  --p2: #f5a54a;
+  --p3: #7fb0f7;
+  --green-bg: #16302b;
+  --green-text: #8fdcc0;
+  --warn-bg: #33291a;
+  --warn-text: #f5c977;
+  --danger: #ff8a8a;
+  --shadow: none;
+  --overlay: rgba(0, 0, 0, 0.6);
+  --on-part: #10151f;
+  --bg: #0b1222;
+  --panel: #141d33;
+  --panel-border: #1f2a45;
+  --sub: #1c2742;
+  --sub-hover: #24314f;
+  --input: #1a2440;
+  --input-border: #2a3757;
+  --row-border: #233050;
+  --line: #233050;
+  --track: #2a3757;
+  --text: #eef1f8;
+  --text-soft: #cbd3e6;
+  --muted: #9daac6;
+  --check: #7885a6;
+  --accent: #e3aa4c;
+  --on-accent: #221803;
+  --accent-soft: #2b3350;
+  --accent-soft-text: #f3d39a;
+  --link: #f0bd6b;
+  --seg-on: #2c3a5e;
+  --toast-bg: #eef1f8;
+  --toast-text: #0b1222;
+  --nav-on: #e3aa4c;
+  --nav-on-text: #221803;
+  --am: #f0bd6b;
+  --am-soft: #33291a;
+  --day: #8db8f2;
+  --day-soft: #1a2d4d;
+  --pm: #ec9db5;
+  --pm-soft: #3a1d2f;
+}
+
+/* ---------- Style 2: Butelkowa zieleń ---------- */
+[data-style='zielen'][data-theme='light'] {
+  color-scheme: light;
+  --panel: #ffffff;
+  --panel-border: #ffffff;
+  --p1: #c4282d;
+  --p2: #b05a06;
+  --p3: #1f5fae;
+  --on-accent: #ffffff;
+  --green-bg: #dff0e8;
+  --green-text: #146c47;
+  --warn-bg: #fff1dc;
+  --warn-text: #6b4508;
+  --danger: #b8232f;
+  --seg-on: #ffffff;
+  --overlay: rgba(16, 24, 40, 0.42);
+  --on-part: #ffffff;
+  --bg: #edf3ef;
+  --sub: #eaf1ed;
+  --sub-hover: #dde8e2;
+  --input: #f1f6f3;
+  --input-border: #dbe6e0;
+  --row-border: #e4ece7;
+  --line: #e4ece7;
+  --track: #d8e4dd;
+  --text: #14261f;
+  --text-soft: #33473e;
+  --muted: #4f6158;
+  --check: #74897f;
+  --accent: #12382f;
+  --accent-soft: #dcece4;
+  --accent-soft-text: #12382f;
+  --link: #1b6a54;
+  --shadow: 0 1px 3px rgba(18, 56, 47, 0.08);
+  --toast-bg: #12382f;
+  --toast-text: #ffffff;
+  --nav-on: #dcece4;
+  --nav-on-text: #12382f;
+  --am: #935407;
+  --am-soft: #fbeccb;
+  --day: #1b6a54;
+  --day-soft: #daeee5;
+  --pm: #673b7c;
+  --pm-soft: #f0e4f5;
+}
+
+[data-style='zielen'][data-theme='dark'] {
+  color-scheme: dark;
+  --p1: #f87171;
+  --p2: #f5a54a;
+  --p3: #7fb0f7;
+  --green-bg: #16302b;
+  --green-text: #8fdcc0;
+  --warn-bg: #33291a;
+  --warn-text: #f5c977;
+  --danger: #ff8a8a;
+  --shadow: none;
+  --overlay: rgba(0, 0, 0, 0.6);
+  --on-part: #10151f;
+  --bg: #0a1411;
+  --panel: #12201b;
+  --panel-border: #1d3029;
+  --sub: #192b24;
+  --sub-hover: #21382f;
+  --input: #172821;
+  --input-border: #294138;
+  --row-border: #20352d;
+  --line: #20352d;
+  --track: #294138;
+  --text: #edf4f0;
+  --text-soft: #c9d8d0;
+  --muted: #9bb0a6;
+  --check: #6f887d;
+  --accent: #f2c879;
+  --on-accent: #1f1603;
+  --accent-soft: #223a30;
+  --accent-soft-text: #f6dba6;
+  --link: #f2c879;
+  --seg-on: #2a463b;
+  --toast-bg: #edf4f0;
+  --toast-text: #0a1411;
+  --nav-on: #f2c879;
+  --nav-on-text: #1f1603;
+  --am: #f0bd6b;
+  --am-soft: #2f2716;
+  --day: #86d1b5;
+  --day-soft: #17352b;
+  --pm: #d3aee6;
+  --pm-soft: #2f2238;
+}
+
+/* ---------- Landscape in the green header: it follows the time of day ---------- */
+[data-style='zielen'][data-part='morning'] {
+  --sky: #f4cd84; --sun-x: 84%; --sun-y: 26px;
+  --sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Ccircle cx='30' cy='30' r='30' fill='%23c94a30'/%3E%3C/svg%3E");
+  --hills: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 130' preserveAspectRatio='none'%3E%3Cpath d='M0 84C60 52 118 50 178 78S310 104 390 58V130H0z' fill='%237fa98f'/%3E%3Cpath d='M0 104C80 78 150 108 226 96S340 76 390 92V130H0z' fill='%232f6f5b'/%3E%3Cpath d='M0 116C90 96 190 122 260 114S350 104 390 110V131H0z' fill='%2312382f'/%3E%3C/svg%3E");
+}
+[data-style='zielen'][data-theme='dark'][data-part='morning'] { --sky: #a8793a; }
+[data-style='zielen'][data-part='day'] {
+  --sky: #bfe0df; --sun-x: 62%; --sun-y: 14px;
+  --sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Ccircle cx='30' cy='30' r='30' fill='%23f0b94a'/%3E%3C/svg%3E");
+  --hills: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 130' preserveAspectRatio='none'%3E%3Cpath d='M0 84C60 52 118 50 178 78S310 104 390 58V130H0z' fill='%238fbf9b'/%3E%3Cpath d='M0 104C80 78 150 108 226 96S340 76 390 92V130H0z' fill='%233a7f63'/%3E%3Cpath d='M0 116C90 96 190 122 260 114S350 104 390 110V131H0z' fill='%2312382f'/%3E%3C/svg%3E");
+}
+[data-style='zielen'][data-theme='dark'][data-part='day'] { --sky: #4c7f80; }
+[data-style='zielen'][data-part='evening'] {
+  --sky: #d99bb0; --sun-x: 22%; --sun-y: 36px;
+  --sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Ccircle cx='30' cy='30' r='30' fill='%23fbe3c4'/%3E%3C/svg%3E");
+  --hills: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 130' preserveAspectRatio='none'%3E%3Cpath d='M0 84C60 52 118 50 178 78S310 104 390 58V130H0z' fill='%236b4a80'/%3E%3Cpath d='M0 104C80 78 150 108 226 96S340 76 390 92V130H0z' fill='%232f5f5a'/%3E%3Cpath d='M0 116C90 96 190 122 260 114S350 104 390 110V131H0z' fill='%2312382f'/%3E%3C/svg%3E");
+}
+[data-style='zielen'][data-theme='dark'][data-part='evening'] { --sky: #85506a; }
+[data-style='zielen'][data-part='night'] {
+  --sky: #2c2a55; --sun-x: 78%; --sun-y: 20px;
+  --sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Ccircle cx='30' cy='30' r='30' fill='%23f3e6c4'/%3E%3C/svg%3E");
+  --hills: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 130' preserveAspectRatio='none'%3E%3Cpath d='M0 84C60 52 118 50 178 78S310 104 390 58V130H0z' fill='%2346407a'/%3E%3Cpath d='M0 104C80 78 150 108 226 96S340 76 390 92V130H0z' fill='%23234d55'/%3E%3Cpath d='M0 116C90 96 190 122 260 114S350 104 390 110V131H0z' fill='%2312382f'/%3E%3C/svg%3E");
+}
+[data-style='zielen'][data-theme='dark'][data-part='night'] { --sky: #1b1a3a; }

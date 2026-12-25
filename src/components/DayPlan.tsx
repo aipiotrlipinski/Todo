@@ -167,7 +167,7 @@ export function DayPlan({ date, tasks, preview }: { date: string; tasks: Task[];
             height: h,
             left: `calc(46px + (100% - 46px) * ${p.lane / lanes})`,
             width: `calc((100% - 46px) / ${lanes} - 4px)`,
-            ...(p.task ? { ['--block-color' as string]: pr?.color ?? 'var(--accent)' } : {}),
+            ...(p.task ? { ['--block-color' as string]: pr?.color ?? 'var(--block)' } : {}),
           };
           const body = (
             <>

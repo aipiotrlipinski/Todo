@@ -3,11 +3,13 @@ import type { TaskDefaults } from '../actions';
 import { IconPlus } from '../components/icons';
 import { QuickAdd } from '../components/QuickAdd';
 
-export function Header({ title, subtitle, eyebrow, crumb, defaults, actions, children }: {
+export function Header({ title, subtitle, eyebrow, crumb, progress, defaults, actions, children }: {
   title: string;
   subtitle?: string;
   eyebrow?: string;
   crumb?: ReactNode;
+  /** done / total for the bar under the title */
+  progress?: { done: number; total: number; label: string };
   defaults?: TaskDefaults;
   actions?: ReactNode;
   children?: ReactNode;
@@ -21,7 +23,10 @@ export function Header({ title, subtitle, eyebrow, crumb, defaults, actions, chi
     return () => window.removeEventListener('keydown', onKey);
   }, [sheet]);
 
+  const pct = progress?.total ? Math.round((progress.done / progress.total) * 100) : 0;
+
   return (
+    <>
     <header className="panel header">
       <div className="header-top">
         <div>
@@ -32,8 +37,21 @@ export function Header({ title, subtitle, eyebrow, crumb, defaults, actions, chi
         </div>
         {actions && <div className="header-actions">{actions}</div>}
       </div>
+      {progress && progress.total > 0 && (
+        <div className="bar thick header-progress" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={progress.label}>
+          <span style={{ width: `${pct}%` }} />
+        </div>
+      )}
+      {/* Green style: the date sits under the title, because the landscape is above it */}
+      {eyebrow && (
+        <p className="header-meta">
+          <span>{eyebrow}</span>
+          {progress && progress.total > 0 && <span className="header-count">{progress.done} z {progress.total}</span>}
+        </p>
+      )}
       {children}
       {defaults && <QuickAdd id="quick-add" defaults={defaults} />}
+    </header>
       {defaults && (
         <>
           {/* Phone: round "+" button that opens quick add from the bottom, like in Todoist */}
@@ -49,6 +67,6 @@ export function Header({ title, subtitle, eyebrow, crumb, defaults, actions, chi
           )}
         </>
       )}
-    </header>
+    </>
   );
 }

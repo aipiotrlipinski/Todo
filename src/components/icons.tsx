@@ -84,3 +84,9 @@ export const IconBoard = () => (
 export const IconRoutine = () => (
   <svg {...base}><path d="M15.5 7.5A6 6 0 1 0 16 11" /><path d="M16.5 4v3.8h-3.8" /><path d="M7.5 10.2l1.8 1.8 3.4-3.6" /></svg>
 );
+export const IconFlag = () => (
+  <svg {...base} width={14} height={14}><path d="M5 17V4M5 4h9l-2 3 2 3H5" /></svg>
+);
+export const IconDay = () => (
+  <svg {...base}><path d="M3 16h14M5 16v-5M10 16V6M15 16V9" /></svg>
+);

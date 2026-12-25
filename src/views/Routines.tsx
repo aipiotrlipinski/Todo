@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { createRoutine, deleteRoutine, restoreRoutine, setRoutineMark, updateRoutine, type RoutineMark } from '../actions';
-import { IconCheck, IconClose, IconTrash } from '../components/icons';
+import { IconCheck, IconClose, IconDay, IconMoon, IconRoutine, IconSun, IconTrash } from '../components/icons';
 import { addDays, formatLong, weekdayIndex, WEEKDAYS_SHORT } from '../dates';
 import { appliesOn, checkId, describeDays, PARTS, rate, streak } from '../routines';
 import { useData, useUI } from '../store';
 import type { Routine } from '../types';
 import { Header } from './Header';
+
+const PART_ICON = { morning: <IconSun />, day: <IconDay />, evening: <IconMoon />, any: <IconRoutine /> };
 
 const dayWord = (n: number) => (n === 1 ? 'dzień' : 'dni');
 
@@ -39,7 +41,6 @@ export function Routines() {
   const notToday = active.filter((r) => !appliesOn(r, day));
   const doneCount = forDay.filter((r) => routineDone.has(checkId(r.id, day))).length;
   const missedCount = forDay.filter((r) => routineMissed.has(checkId(r.id, day))).length;
-  const pct = forDay.length ? Math.round((doneCount / forDay.length) * 100) : 0;
   const isToday = day === today;
 
   const add = async () => {
@@ -67,25 +68,18 @@ export function Routines() {
   return (
     <>
       <Header
-        eyebrow="Codziennie"
+        eyebrow={`${formatLong(day)}${day === addDays(today, -1) ? ' · wczoraj' : ''}`}
         title="Rutyny"
+        progress={{ done: doneCount, total: forDay.length, label: 'Postęp rutyn' }}
         subtitle={forDay.length ? `${doneCount} z ${forDay.length} zrobione${isToday ? ' dziś' : ''}${missedCount ? ` · ${missedCount} nie wyszło` : ''}` : 'Stałe nawyki do odhaczenia każdego dnia.'}
         actions={
           <div className="day-switch" role="group" aria-label="Dzień">
             <button type="button" className="icon-btn" aria-label="Poprzedni dzień" onClick={() => setDay(addDays(day, -1))}>‹</button>
-            <button type="button" className="secondary-btn" onClick={() => setDay(today)} disabled={isToday}>
-              {isToday ? 'Dziś' : day === addDays(today, -1) ? 'Wczoraj' : formatLong(day)}
-            </button>
+            <button type="button" className="secondary-btn" onClick={() => setDay(today)} disabled={isToday}>Dziś</button>
             <button type="button" className="icon-btn" aria-label="Następny dzień" onClick={() => setDay(addDays(day, 1))} disabled={isToday}>›</button>
           </div>
         }
-      >
-        {forDay.length > 0 && (
-          <div className="bar thick routine-progress" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Postęp rutyn">
-            <span style={{ width: `${pct}%` }} className={pct === 100 ? 'full' : ''} />
-          </div>
-        )}
-      </Header>
+      />
 
       <section className="panel tasks-panel routines" aria-label="Lista rutyn">
         {active.length === 0 && (
@@ -94,8 +88,12 @@ export function Routines() {
         {active.length > 0 && forDay.length === 0 && <p className="empty">Na ten dzień nie ma żadnej rutyny.</p>}
 
         {groups.map((g) => (
-          <div key={String(g.value)} className="routine-group">
-            {groups.length > 1 && <h2 className="stage-head"><span>{g.label}</span></h2>}
+          <div key={String(g.value)} className={`routine-group part-${g.value ?? 'any'}`}>
+            <h2 className="routine-head">
+              {PART_ICON[g.value ?? 'any']}
+              <span>{g.label}</span>
+              <span className="muted">{g.items.filter((r) => routineDone.has(checkId(r.id, day))).length} z {g.items.length}</span>
+            </h2>
             <div className="task-list">
               {g.items.map((r) =>
                 editing === r.id ? (
@@ -174,7 +172,7 @@ function RoutineRow({ r, day, onMark, onEdit }: { r: Routine; day: string; onMar
         <span className="task-meta">
           <span>{describeDays(r.weekdays)}</span>
           {s > 0 && <span className="streak">seria {s} {dayWord(s)}</span>}
-          {m.total >= 3 && <span>{Math.round((m.done / m.total) * 100)}% z 30 dni</span>}
+          {m.total >= 3 && <span className="rate">{Math.round((m.done / m.total) * 100)}% z 30 dni</span>}
         </span>
       </button>
       <span className="routine-week" aria-label="Ostatnie 7 dni">

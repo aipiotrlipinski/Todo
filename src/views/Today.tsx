@@ -65,6 +65,7 @@ export function Today() {
   return (
     <>
       <Header eyebrow={formatLong(today)} title="Dziś" defaults={{ due: today }}
+        progress={{ done: doneToday.length, total: doneToday.length + list.length + overdue.length, label: 'Zrobione zadania na dziś' }}
         actions={<button type="button" className="secondary-btn" onClick={() => setView({ kind: 'now' })} title="Zadania, które zmieszczą się w czasie do następnego punktu dnia (G, N)"><IconNow /> Teraz</button>}>
         <ReviewPrompt />
       </Header>
