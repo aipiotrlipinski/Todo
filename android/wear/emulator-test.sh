@@ -7,7 +7,11 @@ for i in $(seq 40); do
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | grep -q 'Starting' || break
   sleep 3
 done
-sleep 5
+# …and then its charging screen, which would cover the app.
+adb shell dumpsys battery unplug
+adb shell svc power stayon true
+sleep 25
+adb shell input keyevent KEYCODE_WAKEUP
 adb shell getprop ro.build.version.sdk
 adb install -r android/wear/build/outputs/apk/debug/wear-debug.apk
 adb install -r -t android/wear/build/outputs/apk/androidTest/debug/wear-debug-androidTest.apk

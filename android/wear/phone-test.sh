@@ -2,6 +2,8 @@
 # Used by .github/workflows/zegarek-test.yml: the phone app must start normally where there is no watch.
 set -x
 mkdir -p shots
+adb shell settings put global hide_error_dialogs 1 # the emulator's launcher is often slow to answer
+sleep 20
 adb install -r android/app/build/outputs/apk/release/app-release.apk
 adb logcat -c
 adb shell am start -W -n pl.lipinski.plan/.MainActivity

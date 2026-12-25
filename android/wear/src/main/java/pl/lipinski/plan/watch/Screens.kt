@@ -314,7 +314,10 @@ private fun Add(day: DayView, hour: Int, onAdd: (String) -> Unit, onDiscard: (Ac
         }
     }
     Page {
-        item(key = "head") { Header("Dodaj", "np. „kup mleko jutro o 17”", null, 0, hour) }
+        item(key = "head") {
+            val last = day.added.firstOrNull()
+            Header("Dodaj", if (last != null) "Dodano: ${last.text}" else "np. „kup mleko jutro o 17”", null, 0, hour)
+        }
         item(key = "mic") {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 Box(

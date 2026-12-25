@@ -97,6 +97,18 @@ class ScreensTest {
         }
     }
 
+    @Test fun addedTasksWait() {
+        val a = listOf(Action.Add("1", "Kup mleko jutro o 17", d, 2), Action.Add("2", "Zadzwonić do Marka", d, 1)).associateBy { it.path }
+        ActivityScenario.launch(MainActivity::class.java).use { s ->
+            s.onActivity { it.setContent { PlanTheme(false) { PlanApp(PlanState(true, Snapshot.parse(sample("granat", 1)), a), { _, _ -> }, {}, {}, {}) } } }
+            ui.waitForIdle()
+            repeat(2) { ui.onRoot().performTouchInput { swipeLeft() }; ui.waitForIdle(); Thread.sleep(500) }
+            shot("test-dodane")
+            ui.onRoot().performTouchInput { swipeUp(durationMillis = 400) }
+            shot("test-dodane-nizej")
+        }
+    }
+
     @Test fun tickingWorks() {
         seed("granat", System.currentTimeMillis())
         ActivityScenario.launch(MainActivity::class.java).use {

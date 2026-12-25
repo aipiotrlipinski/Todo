@@ -39,7 +39,7 @@ fun Header(title: String, subtitle: String, done: Int?, total: Int, hour: Int) {
         else Box(Modifier.matchParentSize().background(Brush.verticalGradient(0f to look.head, 0.55f to look.head, 1f to Color.Black)))
         Column(Modifier.fillMaxWidth().padding(top = 28.dp, bottom = 9.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(title, Color.White, look.titleSize, Modifier.semantics { heading() }, bold = true, family = look.titleFont, line = look.titleSize * 1.15f)
-            Text(subtitle, look.headMuted, 13.sp, align = TextAlign.Center)
+            Text(subtitle, look.headMuted, 13.sp, Modifier.padding(horizontal = 30.dp), align = TextAlign.Center, maxLines = 1)
             if (done != null && total > 0) {
                 Spacer(Modifier.height(7.dp))
                 Box(
@@ -53,14 +53,14 @@ fun Header(title: String, subtitle: String, done: Int?, total: Int, hour: Int) {
     }
 }
 
-private class Scene(val sky: Color, val sun: Color, val sunX: Float, val sunY: Float, val far: Color, val middle: Color)
+private class Scene(val sky: Color, val sun: Color, val sunX: Float, val far: Color, val middle: Color)
 
 // The same landscapes as in src/themes.css (dark theme).
 private val SCENES = mapOf(
-    Sky.MORNING to Scene(Color(0xFF9A6E33), Color(0xFFC94A30), 0.77f, 0.30f, Color(0xFF5F8A72), Color(0xFF2F6F5B)),
-    Sky.DAY to Scene(Color(0xFF467879), Color(0xFFF0B94A), 0.77f, 0.28f, Color(0xFF5E927A), Color(0xFF33735A)),
-    Sky.EVENING to Scene(Color(0xFF85506A), Color(0xFFFBE3C4), 0.23f, 0.32f, Color(0xFF5E4172), Color(0xFF2F5F5A)),
-    Sky.NIGHT to Scene(Color(0xFF23224A), Color(0xFFF3E6C4), 0.77f, 0.30f, Color(0xFF46407A), Color(0xFF234D55)),
+    Sky.MORNING to Scene(Color(0xFF9A6E33), Color(0xFFC94A30), 0.77f, Color(0xFF5F8A72), Color(0xFF2F6F5B)),
+    Sky.DAY to Scene(Color(0xFF467879), Color(0xFFF0B94A), 0.77f, Color(0xFF5E927A), Color(0xFF33735A)),
+    Sky.EVENING to Scene(Color(0xFF85506A), Color(0xFFFBE3C4), 0.23f, Color(0xFF5E4172), Color(0xFF2F5F5A)),
+    Sky.NIGHT to Scene(Color(0xFF23224A), Color(0xFFF3E6C4), 0.77f, Color(0xFF46407A), Color(0xFF234D55)),
 )
 
 @Composable
@@ -75,7 +75,7 @@ private fun Landscape(sky: Sky, modifier: Modifier) {
     }
     Canvas(modifier.clipToBounds()) {
         drawRect(s.sky)
-        drawCircle(s.sun, radius = 10.dp.toPx(), center = Offset(size.width * s.sunX, size.height * s.sunY))
+        drawCircle(s.sun, radius = 10.dp.toPx(), center = Offset(size.width * s.sunX, 33.dp.toPx()))
         scale(size.width / 390f, size.height / 130f, pivot = Offset.Zero) {
             drawPath(hills[0], s.far)
             drawPath(hills[1], s.middle)

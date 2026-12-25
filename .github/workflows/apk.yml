@@ -40,7 +40,7 @@ jobs:
         run: |
           chmod +x gradlew
           set -o pipefail
-          if ! ./gradlew assembleRelease --no-daemon --stacktrace 2>&1 | tee ../gradle.log; then
+          if ! ./gradlew :wear:testReleaseUnitTest assembleRelease --no-daemon --stacktrace 2>&1 | tee ../gradle.log; then
             # Show the error in the run summary (annotations are readable without logging in).
             python3 - <<'PY' || true
           import re
@@ -56,15 +56,22 @@ jobs:
             exit 1
           fi
           cp app/build/outputs/apk/release/app-release.apk ../Plan.apk
+          cp wear/build/outputs/apk/release/wear-release.apk ../Plan-zegarek.apk
       - uses: actions/upload-artifact@v4
         with:
           name: Plan-apk
-          path: Plan.apk
+          path: |
+            Plan.apk
+            Plan-zegarek.apk
       - name: Wydanie do pobrania
         uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-${{ github.run_number }}
           name: Plan – Android (wersja 1.${{ github.run_number }})
-          body: Plik Plan.apk do zainstalowania na telefonie. Nowa wersja instaluje się na starą bez utraty danych.
-          files: Plan.apk
+          body: |
+            **Plan.apk** — na telefon. Nowa wersja instaluje się na starą bez utraty danych.
+            **Plan-zegarek.apk** — na zegarek z Wear OS (np. Galaxy Watch), przez Wear Installer 2.
+          files: |
+            Plan.apk
+            Plan-zegarek.apk
           make_latest: true
